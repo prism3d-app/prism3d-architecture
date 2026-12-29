@@ -24,8 +24,11 @@ shared extension runtime. Which repository owns progress and decisions?
 Track cross-repository outcomes as Initiatives here, with child epics in
 their owning repositories. If a capability serves multiple initiatives,
 link the required work as a dependency instead of assigning a second parent.
-Keep one organization Project. The model records architectural state, not
-ticket progress.
+Choose epics by independently verifiable outcomes, not by the number of
+libraries. If a contract needs its real implementations to demonstrate
+compatibility, keep them as features of one delivery epic. This does not
+couple their release versions. Keep one organization Project. The model
+records architectural state, not ticket progress.
 
 ### Consequences
 
@@ -35,7 +38,16 @@ must follow cross-repository links and distinguish shared work from scope.
 ### Confirmation
 
 The [slicing initiative](https://github.com/prism3d-app/prism3d-architecture/issues/1)
-groups the app, SDK and engine epics. It depends on the
+has two delivery epics. The [application](https://github.com/prism3d-app/prism3d/issues/1128)
+owns editing and [browser integration](https://github.com/prism3d-app/prism3d/issues/1174).
+The [headless platform](https://github.com/prism3d-app/prism3d-slicer/issues/4)
+owns [both SDKs](../diagrams/adapters.md), builds, engine extensions and
+qualification. Its [acceptance feature](https://github.com/prism3d-app/prism3d-slicer/issues/5)
+requires five independently qualified packages in a standalone consumer
+and both application shells. Neither a fixture nor a passing SDK test
+alone meets that outcome.
+
+The initiative depends on the
 [reviewed runtime](https://github.com/prism3d-app/prism3d-extensions/issues/7),
 not the entire Extension Store. The [target family tree](../diagrams/expansion.md)
 includes engines from both the [Beta scope](https://github.com/prism3d-app/prism3d-slicer/issues/5)

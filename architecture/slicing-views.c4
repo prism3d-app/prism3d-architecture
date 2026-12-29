@@ -5,11 +5,13 @@ views 'Today / Slicing' {
     include user, slicer, viewport, projects, jobs, nativeTool
     autoLayout TopBottom
   }
+}
 
+views 'Today / Engine testing' {
   view experiment {
     title 'Stock Orca U1 test harness'
-    description 'This offline experiment has no product route. It produced G-code, but native and browser toolpaths diverged and large jobs timed out. The test does not qualify an engine or exercise a manufacturer fork.'
-    include fixture, proofHarness, proof, sample
+    description 'The developer test page in prism3d uses its own local build. Separately, prism3d-slicer checks the same standard worker digests. Neither path is a product route. Stock Orca produced G-code, but toolpaths diverged and large jobs timed out.'
+    include fixture, proofBuild, proofHarness, standaloneBuild, proofCheck, proofPins, proof, sample
     autoLayout TopBottom
   }
 }
@@ -17,7 +19,7 @@ views 'Today / Slicing' {
 views 'Target / Slicing' {
   view target {
     title 'Local slicing in Prism3D'
-    description 'Prism3D owns permissions and selection. Its host uses Extensions to verify packages and the SDK to run one plate. The SDK itself has no Store dependency. How packages reach the host remains open.'
+    description 'Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.'
     include app, sdk, verifier, delivery, runtime, adapter, output
     autoLayout TopBottom
   }
@@ -35,6 +37,16 @@ views 'Target / Slicing' {
     sdk <- runtime 'Bounded output'
     app <- sdk 'Artifact and recipe'
     user <- app 'Preview locally'
+  }
+}
+
+views 'Target / Engine development' {
+  view adapters {
+    title 'Public slicing SDK and Slic3r adapter SDK'
+    description 'These arrows show development contracts, not load order. Applications use the public SDK. Engine authors compile the Slic3r lifecycle and distribution-specific bindings with one pinned upstream at a time. Unrelated engines implement the plate protocol directly.'
+    include app, consumer, sdk, plateProtocol, familySdk, familyExtension, independent, inputs, browser
+    exclude inputs -> browser
+    autoLayout TopBottom
   }
 
   view beta {

@@ -10,7 +10,7 @@ sequenceDiagram
   participant n_user as Workshop user
   participant n_app as Prism3D
   participant n_verifier as Verifier
-  participant n_sdk as Headless SDK
+  participant n_sdk as Public slicing SDK
   participant n_runtime as Slicer worker
   n_user->>n_app: Enable in Settings
   n_user->>n_app: Slice one plate

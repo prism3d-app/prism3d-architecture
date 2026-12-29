@@ -2,13 +2,13 @@
 
 # Target: Local slicing in Prism3D
 
-Prism3D owns permissions and selection. Its host uses Extensions to verify packages and the SDK to run one plate. The SDK itself has no Store dependency. How packages reach the host remains open.
+Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.
 
 ```mermaid
 flowchart TB
   n_app["Prism3D"]
   n_delivery["Engine package"]
-  n_sdk["Headless SDK"]
+  n_sdk["Public slicing SDK"]
   n_verifier["Verifier"]
   n_runtime["Slicer worker"]
   n_adapter["Selected adapter"]

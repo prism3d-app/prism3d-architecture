@@ -14,7 +14,7 @@ Workshop product runs more than one process.
 | --- | --- | --- |
 | [Prism3D](https://github.com/prism3d-app/prism3d) | Browser apps, release host, backend modules, packaging and the public documentation site | Composes the installed features, enforces local permissions and owns the user experience. |
 | [Filament catalog](https://github.com/prism3d-app/prism3d-filament-catalog) | Reviewed materials, colors, properties, provenance, publishing and errata | Publishes a versioned data artifact, not a workshop service or stock database. |
-| [Slicer](https://github.com/prism3d-app/prism3d-slicer) | Headless build recipes and qualification evidence; the target protocol, SDK and adapters | The stock U1 proof is a test. The caller keeps its editable document and controls persistence. |
+| [Slicer](https://github.com/prism3d-app/prism3d-slicer) | Headless platform: [public slicing SDK and Slic3r adapter SDK](diagrams/adapters.md), extension builds and qualification | The application consumes the public SDK, not the adapter SDK. The caller keeps its editable document and controls persistence. |
 | [Extensions](https://github.com/prism3d-app/prism3d-extensions) | Signed package verification, pinning, offline cache and limited worker execution | Host policy grants access. The existing `serial-v1` worker cannot run the target slicing workload. |
 | [Architecture](../README.md) | Cross-repository models, decisions and initiatives | Documents and checks the model. It is not a runtime or build dependency of the products. |
 
@@ -22,6 +22,21 @@ This map uses public interfaces only. Collecting source data happens outside
 the workshop. The separate experimental custom Rust engine is not
 needed to build, test or install the application. No private checkout is
 required to reproduce these views.
+
+### Where the slicing experiment runs
+
+Today the [test page](https://github.com/prism3d-app/prism3d/tree/main/e2e/apps/slicer/orca)
+uses [local build recipes](https://github.com/prism3d-app/prism3d/tree/main/tools/ci/orca_wasm)
+in the app repository. The [standalone build](https://github.com/prism3d-app/prism3d-slicer/tree/main/engines/orca)
+checks the same standard worker files independently. Neither installs an
+engine in Workspace or Workshop.
+
+The target owner of all experimental build recipes, native references and
+[qualification](diagrams/qualification.md) is `prism3d-slicer`. Preserve
+the [comparison and resource evidence](https://github.com/prism3d-app/prism3d/pull/1638)
+before retiring duplicate builds. The app keeps integration tests against
+pinned artifacts, not an engine toolchain. A native reference is not the
+optional server executor.
 
 ## Products are not processes
 
