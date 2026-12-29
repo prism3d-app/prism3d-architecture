@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, globSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { LikeC4 } from 'likec4'
 import { markdown } from './mermaid.mjs'
 
@@ -29,12 +29,7 @@ function filesFor(model) {
 }
 
 function changes(files) {
-  const paths = new Set(files.keys())
-  if (existsSync(directory)) {
-    for (const name of readdirSync(directory)) {
-      if (name.endsWith('.md')) paths.add(`${directory}/${name}`)
-    }
-  }
+  const paths = new Set([...files.keys(), ...globSync(`${directory}/*.md`)])
   const pending = new Map()
   for (const path of paths) {
     const before = existsSync(path) ? readFileSync(path, 'utf8') : undefined
