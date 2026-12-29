@@ -25,18 +25,18 @@ required to reproduce these views.
 
 ### Where the slicing experiment runs
 
-Today the [test page](https://github.com/prism3d-app/prism3d/tree/main/e2e/apps/slicer/orca)
-uses [local build recipes](https://github.com/prism3d-app/prism3d/tree/main/tools/ci/orca_wasm)
-in the app repository. The [standalone build](https://github.com/prism3d-app/prism3d-slicer/tree/main/engines/orca)
-checks the same standard worker files independently. Neither installs an
-engine in Workspace or Workshop.
+`prism3d-slicer` owns the [frozen build and native reference](https://github.com/prism3d-app/prism3d-slicer/tree/main/engines/orca).
+Prism3D [retired its duplicate recipe](https://github.com/prism3d-app/prism3d/pull/1701).
+Its [test page](https://github.com/prism3d-app/prism3d/tree/main/e2e/apps/slicer/orca)
+checks the standard or fine worker against app-owned digests before use.
+Developers supply [local exports](https://github.com/prism3d-app/prism3d/blob/main/docs/development/orca-wasm-smoke.md)
+explicitly. Normal app builds do not fetch a slicer.
 
-The target owner of all experimental build recipes, native references and
-[qualification](diagrams/qualification.md) is `prism3d-slicer`. Preserve
-the [comparison and resource evidence](https://github.com/prism3d-app/prism3d/pull/1638)
-before retiring duplicate builds. The app keeps integration tests against
-pinned artifacts, not an engine toolchain. A native reference is not the
-optional server executor.
+The [comparison and resource tests](https://github.com/prism3d-app/prism3d/pull/1638)
+preserve the stock failures. A native reference is not the optional server
+executor. Neither the [test harness](diagrams/experiment.md) nor a matching
+digest establishes [qualification](diagrams/qualification.md) or installs
+an engine in Workspace or Workshop.
 
 ## Products are not processes
 

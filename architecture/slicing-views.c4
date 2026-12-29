@@ -10,8 +10,8 @@ views 'Today / Slicing' {
 views 'Today / Engine testing' {
   view experiment {
     title 'Stock Orca U1 test harness'
-    description 'The developer test page in prism3d uses its own local build. Separately, prism3d-slicer checks the same standard worker digests. Neither path is a product route. Stock Orca produced G-code, but toolpaths diverged and large jobs timed out.'
-    include fixture, proofBuild, proofHarness, standaloneBuild, proofCheck, proofPins, proof, sample
+    description 'prism3d-slicer owns the frozen build. The Prism3D test page checks local exports against its own pins. This is not a product route. Stock Orca produced G-code, but toolpaths diverged and large jobs timed out.'
+    include fixture, proofHarness, standaloneBuild, proofCheck, proofPins, proof, sample
     autoLayout TopBottom
   }
 }
