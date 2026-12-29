@@ -9,8 +9,8 @@
 - Use the organization [Project](https://github.com/orgs/prism3d-app/projects/1).
   Keep issue and Project status aligned, including affected parents. Do not
   duplicate progress in the model. Respect paused work.
-- Edit `architecture/` rather than generated blocks. Run `npm ci --ignore-scripts`,
-  `npm run generate`, `npm run check` and `npm run build`. Inspect the rendered
+- Edit `architecture/` rather than generated blocks. Run `bun install --frozen-lockfile --ignore-scripts`,
+  `bun run generate`, `bun run check` and `bun run build`. Inspect the rendered
   changes and commit only intentional model, documentation and tooling changes.
 - Keep public views self-contained. Do not include secrets, private repository
   contents, workshop data or agent credits. Follow [NOTICE.md](NOTICE.md).

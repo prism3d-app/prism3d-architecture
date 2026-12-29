@@ -2,11 +2,12 @@
   "name": "@prism3d/architecture",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "engines": { "node": ">=24.22.1" },
   "scripts": {
     "validate": "likec4 validate --max-warnings 0 architecture",
-    "generate": "npm run validate && node tools/diagrams.mjs --write",
-    "check": "npm run validate && node tools/diagrams.mjs --check && node --test",
+    "generate": "bun run validate && bun tools/diagrams.mjs --write",
+    "check": "bun run validate && bun tools/diagrams.mjs --check && bun test",
     "build": "likec4 build -o dist architecture",
     "dev": "likec4 start architecture"
   },

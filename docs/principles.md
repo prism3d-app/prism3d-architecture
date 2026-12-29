@@ -9,6 +9,7 @@ owns its commands, enforcement, thresholds and local instructions.
 | Data or execution | The inputs crossing the boundary, the authority that permits it, where it runs and what happens on cancellation or loss of access. |
 | Compatibility | Versions and immutable identities, a consumer test and a refusal or recovery path. A new default must not silently change saved work. |
 | Dependencies and releases | Pinned, reproducible inputs, license and source review, verification at the point of use and a rollback path. |
+| JavaScript and TypeScript tooling | Use Bun by default for dependency management, scripts and tests. Commit `bun.lock` and use frozen installs in CI. Document any tooling-specific runtime requirements or exceptions in the owning repository. |
 | Evidence | Tests in the owning project that exercise success, failure and recovery. A diagram, signature or successful build is not proof of product behavior. |
 
 For [browser-first slicing](https://github.com/prism3d-app/prism3d-architecture/issues/1),
