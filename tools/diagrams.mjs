@@ -28,29 +28,40 @@ function filesFor(model) {
   return files
 }
 
-function sync(files, write) {
-  if (write) mkdirSync(directory, { recursive: true })
-  const stale = []
-  for (const name of existsSync(directory) ? readdirSync(directory) : []) {
-    const path = `${directory}/${name}`
-    if (!name.endsWith('.md') || files.has(path)) continue
-    assert(readFileSync(path, 'utf8').startsWith(notice), `Unexpected hand-written page: ${path}`)
-    stale.push(path)
-    if (write) unlinkSync(path)
+function changes(files) {
+  const paths = new Set(files.keys())
+  if (existsSync(directory)) {
+    for (const name of readdirSync(directory)) {
+      if (name.endsWith('.md')) paths.add(`${directory}/${name}`)
+    }
   }
-  for (const [path, contents] of files) {
-    if (existsSync(path) && readFileSync(path, 'utf8') === contents) continue
-    stale.push(path)
-    if (write) writeFileSync(path, contents)
+  const pending = new Map()
+  for (const path of paths) {
+    const before = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+    if (path !== 'README.md' && before !== undefined) {
+      assert(before.startsWith(notice), `Unexpected hand-written page: ${path}`)
+    }
+    if (before !== files.get(path)) pending.set(path, files.get(path))
   }
-  if (!write && stale.length) throw new Error(`Run npm run generate; stale views: ${stale.join(', ')}`)
+  return pending
+}
+
+function sync(pending, write) {
+  if (!pending.size) return
+  if (!write) throw new Error(`Run npm run generate; stale views: ${[...pending.keys()].join(', ')}`)
+  mkdirSync(directory, { recursive: true })
+  for (const [path, contents] of pending) {
+    if (contents === undefined) unlinkSync(path)
+    else writeFileSync(path, contents)
+  }
 }
 
 const mode = process.argv[2]
 assert(['--check', '--write'].includes(mode))
 const workspace = await LikeC4.fromWorkspace('architecture', { throwIfInvalid: true })
 try {
-  sync(filesFor(await workspace.computedModel()), mode === '--write')
+  const files = filesFor(await workspace.computedModel())
+  sync(changes(files), mode === '--write')
 } finally {
   await workspace.dispose()
 }

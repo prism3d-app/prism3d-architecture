@@ -28,18 +28,7 @@ test('a model change requires regeneration, and removed views leave no orphan pa
   writeFileSync(readme, '# Example\n<!-- BEGIN generated views -->\n<!-- END generated views -->\n')
   mkdirSync(join(cwd, 'architecture'))
   const model = join(cwd, 'architecture/example.c4')
-  writeFileSync(model, `
-    specification { element app }
-    model {
-      editor = app 'Editor'
-      sdk = app 'SDK'
-      editor -> sdk 'Prepares a plate'
-    }
-    views {
-      view index { title 'Overview' description 'Sample' include * }
-      view target { title 'Detail' description 'Sample' include sdk }
-    }
-  `)
+  cpSync(join(import.meta.dirname, 'fixtures/example.c4'), model)
   const run = mode => spawnSync(process.execPath, [join(import.meta.dirname, 'diagrams.mjs'), mode],
     { cwd, encoding: 'utf8' })
   const generate = () => {
@@ -60,4 +49,7 @@ test('a model change requires regeneration, and removed views leave no orphan pa
   assert.match(run('--check').stderr, /obsolete.md/)
   generate()
   assert.equal(run('--check').status, 0)
+  writeFileSync(extra, 'Not a generated page')
+  assert.match(run('--write').stderr, /Unexpected hand-written page/)
+  assert.equal(readFileSync(extra, 'utf8'), 'Not a generated page')
 })
