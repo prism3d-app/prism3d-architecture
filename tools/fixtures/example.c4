@@ -1,0 +1,10 @@
+specification { element app }
+model {
+  editor = app 'Editor'
+  sdk = app 'SDK'
+  editor -> sdk 'Prepares a plate'
+}
+views {
+  view index { title 'Overview' description 'Sample' include * }
+  view target { title 'Detail' description 'Sample' include sdk }
+}

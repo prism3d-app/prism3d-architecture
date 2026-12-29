@@ -1,0 +1,18 @@
+# Ecosystem architecture decisions
+
+Use [MADR](https://adr.github.io/madr/) for decisions involving multiple
+repositories. The model explains what interacts; a decision records why
+and how to check it. Product-specific decisions stay with the product.
+
+- [ARCH-0001 — Generate GitHub views from one architecture model](0001-model-and-views.md)
+- [ARCH-0002 — Coordinate initiatives without moving delivery work](0002-initiative-ownership.md)
+
+Copy the [template](template.md), use the next `NNNN-short-title.md` and
+link it here. Never renumber. Qualify cross-repository references with
+a link, for example [APP-0037](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0037-slicing-sdk.md).
+
+Follow the [Prism3D lifecycle](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/README.md).
+Before Beta Ready ships, decisions remain `proposed` even after merge.
+Review revisions in place by PR. Once `accepted`, preserve the original
+record. Append amendments quoting and striking the changed sentence and
+giving its replacement. A different decision gets a new record.

@@ -1,0 +1,121 @@
+specification {
+  element person
+  element application
+  element library
+  element worker
+  element engine
+  element artifact
+  element review
+  tag implemented
+  tag experimental
+  tag proposed
+  tag deferred
+  tag undecided
+}
+
+model {
+  user = person 'Workshop user'
+  app = application 'Prism3D' {
+    #implemented
+  }
+  proof = worker 'Stock Orca U1 proof' {
+    #experimental
+  }
+  sample = artifact 'Test G-code' {
+    #experimental
+  }
+
+  verifier = library 'Verifier' {
+    #implemented
+  }
+  sdk = library 'Headless SDK' {
+    #proposed
+  }
+  delivery = artifact 'Package delivery' {
+    #undecided
+  }
+  runtime = worker 'Slicer worker' {
+    #proposed
+  }
+  adapter = library 'Selected adapter' {
+    #proposed
+  }
+  output = artifact 'Slice and recipe' {
+    #proposed
+  }
+
+  user -> app 'Prepares a plate'
+  app -> proof 'Test only: checked triangles'
+  proof -> sample 'Exports locally'
+
+  app -> sdk 'One prepared plate'
+  app -> verifier 'Host grant and exact pin'
+  delivery -> verifier 'Signed package'
+  verifier -> runtime 'Verified assets'
+  sdk -> runtime 'Bounded invocation'
+  runtime -> adapter 'Validated input'
+  adapter -> output 'Complete output only'
+
+  native = artifact 'Native reference' {
+    #proposed
+  }
+  browser = artifact 'Browser candidate' {
+    #proposed
+  }
+  inputs = artifact 'Pinned source and presets' {
+    #proposed
+  }
+  compare = review 'Differential tests' {
+    #proposed
+  }
+  limits = review 'Resource and recovery tests' {
+    #proposed
+  }
+  evidence = artifact 'Qualification report' {
+    #proposed
+  }
+  inputs -> native 'Independent path'
+  inputs -> browser 'Adapter build'
+  native -> compare 'Reference output'
+  browser -> compare 'Same fixture'
+  browser -> limits 'Large jobs'
+  compare -> evidence 'Toolpath differences'
+  limits -> evidence 'Measured bounds'
+
+  // Ancestry only. These edges do not represent runtime dependencies.
+  prusa = engine 'PrusaSlicer' {
+    #proposed
+  }
+  bambu = engine 'Bambu Studio' {
+    #proposed
+  }
+  orca = engine 'Stock OrcaSlicer' {
+    #proposed
+  }
+  snapmaker = engine 'Snapmaker Orca' {
+    #proposed
+  }
+  elegoo = engine 'ELEGOO Slicer' {
+    #proposed
+  }
+  flash = engine 'Flash Studio Desktop' {
+    #deferred
+  }
+  creality = engine 'Creality Print' {
+    #deferred
+  }
+  anycubic = engine 'Anycubic Slicer Next' {
+    #deferred
+  }
+  qidi = engine 'QIDI Studio' {
+    #deferred
+  }
+  prusa -> bambu 'Derived distribution'
+  bambu -> orca 'Derived distribution'
+  orca -> snapmaker 'Manufacturer fork'
+  orca -> elegoo 'Manufacturer fork'
+  orca -> flash 'Manufacturer fork'
+  orca -> creality 'Manufacturer fork'
+  orca -> anycubic 'Manufacturer fork'
+  bambu -> qidi 'Manufacturer fork'
+}

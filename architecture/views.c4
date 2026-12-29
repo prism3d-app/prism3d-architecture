@@ -1,0 +1,51 @@
+views {
+  view index {
+    title 'Current: the stock U1 experiment'
+    description 'The plate editor exists. The offline proof is a test path, not a selectable production engine. Native and browser toolpaths diverged and large jobs timed out. No manufacturer build was tested.'
+    include user, app, proof, sample
+    autoLayout TopBottom
+  }
+
+  view target {
+    title 'Proposed: local slicing in Prism3D'
+    description 'Prism3D owns permissions and selection. Its host uses Extensions to verify packages and the SDK to run one plate. The existing verifier does not make the proposed runtime available. The SDK itself has no Store dependency.'
+    include app, sdk, verifier, delivery, runtime, adapter, output
+    autoLayout TopBottom
+  }
+
+  dynamic view activation {
+    title 'Proposed: load one engine on first use'
+    description 'Settings reads metadata only. Enabling an engine is a personal preference, not an install or a grant. This is the successful path. A disabled or revoked pin leaves the plate editable. Failure never triggers a model upload or another engine.'
+    variant sequence
+    user -> app 'Enable in Settings'
+    user -> app 'Slice one plate'
+    app -> verifier 'Check grant and pin'
+    app <- verifier 'Verified assets'
+    app -> sdk 'Plate and approved assets'
+    sdk -> runtime 'Run isolated job'
+    sdk <- runtime 'Bounded output'
+    app <- sdk 'Artifact and recipe'
+    user <- app 'Preview locally'
+  }
+
+  view beta {
+    title 'Proposed: five Beta Ready targets'
+    description 'Arrows show ancestry, not calls or shared approval. Each distribution needs its own native reference. Stock OrcaSlicer with a U1 preset is not Snapmaker Orca.'
+    include prusa, bambu, orca, snapmaker, elegoo
+    autoLayout TopBottom
+  }
+
+  view expansion {
+    title 'Deferred: four expansion candidates'
+    description 'Bambu Studio and stock OrcaSlicer are ancestry anchors, not additional candidates. QIDI Studio and OrcaSlicer are siblings. Flash Studio Desktop was formerly Orca-Flashforge.'
+    include bambu, orca, flash, creality, qidi, anycubic
+    autoLayout TopBottom
+  }
+
+  view qualification {
+    title 'Proposed: qualification for one build and target'
+    description 'Compare each candidate to its own native reference. A report is evidence, not a release or permission to run. An unexplained difference or resource failure blocks that combination.'
+    include inputs, native, browser, compare, limits, evidence
+    autoLayout TopBottom
+  }
+}
