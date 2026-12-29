@@ -1,6 +1,6 @@
 <!-- Generated from architecture/. Do not edit this page directly. -->
 
-# Proposed: load one engine on first use
+# Target: Load one engine on first use
 
 Settings reads metadata only. Enabling an engine is a personal preference, not an install or a grant. This is the successful path. A disabled or revoked pin leaves the plate editable. Failure never triggers a model upload or another engine.
 
