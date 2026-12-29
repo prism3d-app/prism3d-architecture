@@ -4,6 +4,9 @@ Start with the [system guide](docs/ecosystem.md) for products, repositories and
 data owners. Follow [a filament color from a maker to a spool](docs/catalog.md)
 or [a private file request](docs/diagrams/access.md) for concrete examples.
 
+Changing a shared boundary? Start with the [architecture review guide](CONTRIBUTING.md#architecture-review)
+before implementing a change in a product repository.
+
 **[Today](#today)** shows what runs now, including clearly identified test
 paths. **[Target](#target)** shows what we're building toward, independent
 of release timing. Optional components depend on configuration.
