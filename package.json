@@ -1,0 +1,16 @@
+{
+  "name": "@prism3d/architecture",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.22.1" },
+  "scripts": {
+    "validate": "likec4 validate --max-warnings 0 architecture",
+    "generate": "npm run validate && node tools/diagrams.mjs --write",
+    "check": "npm run validate && node tools/diagrams.mjs --check && node --test",
+    "build": "likec4 build -o dist architecture",
+    "dev": "likec4 start architecture"
+  },
+  "devDependencies": {
+    "likec4": "1.62.0"
+  }
+}
