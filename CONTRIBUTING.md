@@ -10,14 +10,15 @@ implementation work in the repository that will ship it. Use the
 1. Read the relevant [decisions](docs/adr/README.md). A change in ownership,
    public contracts, execution location or trust needs a decision review,
    not just a new arrow.
-2. Use Node 24.22.1 with `npm ci --ignore-scripts`. No credentials, other
-   repositories or running Prism3D services are required.
+2. Use Bun 1.4.4 for dependencies, scripts and tests. Keep Node 24.22.1 on
+   `PATH` for the LikeC4 CLI. Run `bun install --frozen-lockfile --ignore-scripts`.
+   No credentials, other repositories or running Prism3D services are required.
 3. Edit [elements and relationships](architecture/slicing.c4) or the
    [named views](architecture/views.c4). Keep IDs stable. Distinguish
    `implemented`, `experimental`, `proposed`, `deferred` and `undecided`
    in text, not just colors. Never depict a planned package as shipping.
-4. Run `npm run generate` and review the README and `docs/diagrams/` diff.
-   Run `npm run check` and `npm run build`. Commit source and generated
+4. Run `bun run generate` and review the README and `docs/diagrams/` diff.
+   Run `bun run check` and `bun run build`. Commit source and generated
    Markdown together. Do not commit the static site in `dist/`.
 5. Open the Markdown files on the PR branch in GitHub light and dark mode.
    Check that labels fit, arrows point the right way, and the proposed
@@ -42,7 +43,7 @@ relationship in `architecture/slicing.c4`:
 +  app -> sdk 'One immutable plate'
 ```
 
-After `npm run generate`, the [target view](docs/diagrams/target.md) changes
+After `bun run generate`, the [target view](docs/diagrams/target.md) changes
 at the corresponding arrow, without modifying the experiment or sequence:
 
 ```diff

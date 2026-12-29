@@ -44,15 +44,15 @@ flowchart TB
 ## Contribute
 
 Edit the [LikeC4 model](architecture/slicing.c4) and [views](architecture/views.c4),
-not the generated diagrams. With Node 24.22.1 and npm:
+not the generated diagrams. Use Bun 1.4.4 with Node 24.22.1 for the LikeC4 CLI:
 
 ```sh
-npm ci --ignore-scripts
-npm run generate
-npm run check
+bun install --frozen-lockfile --ignore-scripts
+bun run generate
+bun run check
 ```
 
-`npm run dev` opens the interactive model locally. `npm run build` produces
+`bun run dev` opens the interactive model locally. `bun run build` produces
 a static preview in `dist/` without publishing it. See [contributing](CONTRIBUTING.md)
 for the review workflow. Track delivery on the [organization Project](https://github.com/orgs/prism3d-app/projects/1).
 
