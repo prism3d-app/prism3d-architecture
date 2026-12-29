@@ -41,6 +41,10 @@ flowchart TB
 - [Shell, Settings and published Help](docs/diagrams/shell.md)
 - [Browser editors and the Library](docs/diagrams/editors.md)
 
+### Engine testing
+
+- [Stock Orca U1 test harness](docs/diagrams/experiment.md)
+
 ### Filament catalog
 
 - [Sources and review](docs/diagrams/collection.md)
@@ -51,7 +55,6 @@ flowchart TB
 ### Slicing
 
 - [Plate editing and optional server jobs](docs/diagrams/slicing.md)
-- [Stock Orca U1 test harness](docs/diagrams/experiment.md)
 
 ### Workshop
 
@@ -66,13 +69,17 @@ flowchart TB
 
 ## Target
 
+### Engine development
+
+- [Public slicing SDK and Slic3r adapter SDK](docs/diagrams/adapters.md)
+- [Independent printer fixtures](docs/diagrams/beta.md)
+- [Engine family tree](docs/diagrams/expansion.md)
+- [Qualification for one build and target](docs/diagrams/qualification.md)
+
 ### Slicing
 
 - [Local slicing in Prism3D](docs/diagrams/target.md)
 - [Load one engine on first use](docs/diagrams/activation.md)
-- [Independent printer fixtures](docs/diagrams/beta.md)
-- [Engine family tree](docs/diagrams/expansion.md)
-- [Qualification for one build and target](docs/diagrams/qualification.md)
 
 ### Workshop
 
