@@ -5,6 +5,39 @@ Initiative for a cross-repository outcome and link the owning epics. File
 implementation work in the repository that will ship it. Use the
 [Prism3D Project](https://github.com/orgs/prism3d-app/projects/1) for status.
 
+## Architecture review
+
+Use the [system guide](docs/ecosystem.md) to identify owners. Compare the
+[Today](README.md#today) and [Target](README.md#target) views before deciding
+where to change the system. A target describes intent, not permission to
+start paused work or a claim that a package is available.
+
+| What changes? | Where to review it |
+| --- | --- |
+| An implementation detail with the same contract and ownership | The owning repo. Follow its instructions and tests. No central PR is needed. |
+| A lasting decision inside one product | Its local ADRs. Link the relevant ecosystem view; don't copy it. |
+| A service boundary, data owner, shared protocol, trust grant, execution location or distribution policy | Before implementation, propose the change here with the affected owners. Link the existing [decision](docs/adr/README.md) or write one for a new decision. Update affected Target views and agree on compatibility, refusal and rollout. |
+| An implementation lands or a diagram is wrong | Correct Today with a link to the merged implementation or other verifiable evidence. Regenerate affected views. Don't change Target just to match an accidental implementation. |
+
+For example, changing the catalog collector's retry logic is local. Changing
+the published schema affects the [producer and the image reader](docs/catalog.md).
+Coordinate the consumer check and producer release before changing the format.
+Likewise, adding a worker import changes the host's trust boundary even if the
+application UI looks identical.
+
+**In an implementation PR**, identify the affected contract and consumers,
+link the decision and model PR where applicable, and give evidence of both
+success and refusal or recovery. If the change implements an existing
+decision, link it rather than proposing it again. If the model is unaffected,
+say why. Keep credentials, private paths and restricted evidence in the
+owning repository; publish only the public interface here.
+
+**In every repository**, link this guide from contributor documentation and
+`AGENTS.md`. Keep local build commands, tests and approvals local. These are
+documentation links, not a dependency on this checkout or a live GitHub
+connection. If a cross-repository decision is missing, ask its owners
+instead of inferring approval from a diagram.
+
 ## Change the model
 
 1. Read the relevant [decisions](docs/adr/README.md). A change in ownership,
