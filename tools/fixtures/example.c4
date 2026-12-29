@@ -6,5 +6,10 @@ model {
 }
 views {
   view index { title 'Overview' description 'Sample' include * }
+}
+views 'Today / Services' {
+  view running { title 'As built' description 'Sample' include editor }
+}
+views 'Target / Services' {
   view target { title 'Detail' description 'Sample' include sdk }
 }

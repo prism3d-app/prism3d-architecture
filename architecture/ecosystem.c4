@@ -1,0 +1,110 @@
+model {
+  user = person 'Workshop user'
+  client = system 'Filament API client'
+  installation = system 'Prism3D installation'
+  app = application 'Prism3D'
+  printer = system 'FDM printers'
+  assistant = system 'Home Assistant' {
+    #optional
+  }
+  destinations = store 'Local files or S3'
+  search = system 'Search providers' {
+    #optional
+  }
+  ai = system 'AI providers' {
+    #optional
+  }
+  providers = system 'Sign-in providers' {
+    #optional
+  }
+  identity = system 'Hosted Identity' {
+    #optional
+  }
+
+  user -> installation 'Browser session'
+  client -> installation 'Scoped API'
+  bundle -> installation 'Included with Filament'
+  installation -> printer 'Machines only'
+  installation -> destinations 'Managed content'
+  installation -> assistant 'Device bindings'
+
+  // Frontend publications and their owners, not independently installed servers.
+  shell = application 'Release shell'
+  settings = application 'Settings'
+  help = application 'Help'
+  site = system 'prism3d.app'
+  pages = artifact 'App help sources'
+  app -> shell 'Mounts chosen apps'
+  shell -> settings 'Contributed sections'
+  shell -> help 'Local guides'
+  pages -> help 'Bundled pages'
+  pages -> site 'Published guides'
+  settings -> host 'Shared configuration'
+
+  // Capability groups. A product is a selection, not another running app.
+  workshop = application 'Workshop bundle'
+  printersUI = application 'Printers'
+  filamentUI = application 'Filament app'
+  workspace = application 'Workspace'
+  workshop -> printersUI 'Fleet and control'
+  workshop -> filamentUI 'Inventory'
+  workshop -> workspace 'When Projects is enabled'
+  workspace -> libraryUI 'Manage files'
+  workspace -> cad 'Model parts'
+  workspace -> slicer 'Prepare plates'
+
+  libraryUI = application 'Projects'
+  cad = application 'CAD'
+  slicer = application 'Slicer editor'
+  geometry = worker 'CAD session'
+  viewport = library 'Shared 3D viewport'
+  cad -> geometry 'Rebuild design'
+  cad -> viewport 'Render geometry'
+  slicer -> viewport 'Render plate and preview'
+  cad -> projects 'Saved design'
+  libraryUI -> projects 'Library and Discover'
+  slicer -> projects 'Open and save'
+  slicer -> jobs 'Explicit server choice'
+
+  // Optional integrations are scoped to the owner using them.
+  user -> host 'Local sign-in'
+  host -> providers 'Direct sign-in'
+  host -> identity 'Outbound approval exchange'
+  identity -> providers 'Google or GitHub'
+  host -> ai 'Configured model'
+  projects -> search 'Discover listings'
+  machines -> assistant 'Bound power controls'
+  filament -> assistant 'Bound place readings'
+}
+
+views {
+  view index {
+    title 'Today: Prism3D in the workshop'
+    description 'One installation serves the browser. Its installed modules determine which connections exist. The filament catalog arrives with the image, not through a live lookup. Optional integrations are not prerequisites.'
+    include user, client, bundle, installation, printer, destinations, assistant
+    autoLayout TopBottom
+  }
+}
+
+views 'Today / Applications' {
+  view applications {
+    title 'Workshop and Workspace'
+    description 'These are browser surfaces, not processes. The Workshop bundle can omit Projects. Workspace groups Projects, CAD and Slicer. Production queue visibility and Automations contributions depend on the release profile.'
+    include workshop, printersUI, filamentUI, workspace, libraryUI, cad, slicer
+    autoLayout TopBottom
+  }
+
+  view shell {
+    title 'Shell, Settings and published Help'
+    description 'The release supplies app manifests. Settings edits owner configuration and has no database. App-owned Help content feeds both local Help and the public site. A workshop does not need the site to read its guides.'
+    include app, shell, settings, host, help, pages, site
+    autoLayout TopBottom
+  }
+
+  view editors {
+    title 'Browser editors and the Library'
+    description 'CAD runs geometry in a browser worker. Projects owns saved files and revisions. The Slicer editor is distinct from optional server jobs. A job service does not mean a verified engine is installed.'
+    include libraryUI, cad, slicer, geometry, viewport, projects
+    autoLayout LeftRight
+  }
+}

@@ -1,0 +1,15 @@
+specification {
+  element person
+  element system
+  element application
+  element process
+  element module
+  element store
+  element library
+  element worker
+  element engine
+  element artifact
+  element review
+
+  tag optional
+}

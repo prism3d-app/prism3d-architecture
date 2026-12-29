@@ -1,0 +1,73 @@
+model {
+  makers = system 'Makers'
+  ofdb = system 'Open Filament Database'
+  openPrintTag = system 'OpenPrintTag'
+  collect = worker 'Catalog collection'
+  reviewData = review 'Checked pull request'
+  reference = store 'catalog.db'
+  errata = artifact 'Published errata'
+  publish = worker 'Catalog publisher'
+  oci = artifact 'GHCR catalog artifact'
+  exports = artifact 'JSON-LD exports'
+  imageBuild = worker 'Prism3D image build'
+  pin = artifact 'Reviewed catalog pin'
+  bundle = artifact 'Bundled filament catalog'
+  snapshot = store 'Read-only catalog'
+  printerData = artifact 'Printer detail data'
+
+  ofdb -> collect 'Base products'
+  openPrintTag -> collect 'Gaps and colors'
+  makers -> collect 'Sheets or store facts'
+  collect -> reviewData 'Merged data and sources'
+  reviewData -> reference 'Git revision'
+  reviewData -> errata 'Withheld values and reasons'
+
+  reference -> publish 'One tagged snapshot'
+  publish -> oci 'Versioned OCI artifact'
+  oci -> exports 'Index and brands'
+  oci -> imageBuild 'SQLite and manifest'
+  pin -> imageBuild 'Tag and digest'
+  imageBuild -> bundle 'Checked data and credits'
+
+  bundle -> snapshot 'Verify and open in memory'
+  filament -> snapshot 'Query reference data'
+  client -> filament 'Scoped v1 API'
+  ofdb -> printerData 'Separate build input'
+  printerData -> machines 'Printer details'
+}
+
+views 'Today / Filament catalog' {
+  view collection {
+    title 'Sources and review'
+    description 'The public catalog merges openly licensed inputs before Prism3D builds. Maker sheets take precedence, with store pages used when no sheet exists. Preserve source credits and reasons for rejected values. Workshop stock and prices are not inputs.'
+    include ofdb, openPrintTag, makers, collect, reviewData, reference, errata
+    autoLayout TopBottom
+  }
+
+  view publication {
+    title 'From catalog release to image'
+    description 'The catalog publishes a versioned artifact. The application build selects a reviewed tag and digest, not latest. It verifies the payload and schema before bundling. JSON-LD exports serve other readers. A new catalog release does not update a running workshop.'
+    include reference, publish, oci, exports, pin, imageBuild, bundle
+    autoLayout TopBottom
+  }
+
+  view catalog {
+    title 'Reference data versus inventory'
+    description 'Filament in Workshop and standalone Filament read a local snapshot. Only Filament writes workshop spools, places and usage. A linked spool keeps its own copy and overrides. Custom spools never become catalog entries.'
+    include bundle, snapshot, filament, filamentUI, client, inventory
+    autoLayout TopBottom
+  }
+
+  dynamic view lookup {
+    title 'Look up a color in one workshop'
+    description 'A catalog:read token permits this read, not an inventory change. Two installations with the same catalog may return different counts. No registry or maker is contacted for this lookup.'
+    variant sequence
+    client -> filament 'Request color'
+    filament -> filament 'Check catalog:read'
+    filament -> snapshot 'Resolve color ID'
+    filament <- snapshot 'Color and material'
+    filament -> inventory 'Count owned spools'
+    filament <- inventory 'Local count'
+    client <- filament 'Color and count'
+  }
+}

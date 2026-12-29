@@ -37,8 +37,9 @@ must follow cross-repository links and distinguish shared work from scope.
 The [slicing initiative](https://github.com/prism3d-app/prism3d-architecture/issues/1)
 groups the app, SDK and engine epics. It depends on the
 [reviewed runtime](https://github.com/prism3d-app/prism3d-extensions/issues/7),
-not the entire Extension Store. The [expansion candidates](../diagrams/expansion.md)
-are not [Beta targets](../diagrams/beta.md).
+not the entire Extension Store. The [target family tree](../diagrams/expansion.md)
+includes engines from both the [Beta scope](https://github.com/prism3d-app/prism3d-slicer/issues/5)
+and [expansion roadmap](https://github.com/prism3d-app/prism3d-slicer/issues/32).
 
 ## Pros and Cons of the Options
 

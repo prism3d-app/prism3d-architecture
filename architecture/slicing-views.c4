@@ -1,0 +1,62 @@
+views 'Today / Slicing' {
+  view slicing {
+    title 'Plate editing and optional server jobs'
+    description 'The browser edits plates and previews toolpaths. Projects runs the optional server queue. A default installation has no command-line slicer. Missing tools do not disable the Library or trigger an upload.'
+    include user, slicer, viewport, projects, jobs, nativeTool
+    autoLayout TopBottom
+  }
+
+  view experiment {
+    title 'Stock Orca U1 test harness'
+    description 'This offline experiment has no product route. It produced G-code, but native and browser toolpaths diverged and large jobs timed out. The test does not qualify an engine or exercise a manufacturer fork.'
+    include fixture, proofHarness, proof, sample
+    autoLayout TopBottom
+  }
+}
+
+views 'Target / Slicing' {
+  view target {
+    title 'Local slicing in Prism3D'
+    description 'Prism3D owns permissions and selection. Its host uses Extensions to verify packages and the SDK to run one plate. The SDK itself has no Store dependency. How packages reach the host remains open.'
+    include app, sdk, verifier, delivery, runtime, adapter, output
+    autoLayout TopBottom
+  }
+
+  dynamic view activation {
+    title 'Load one engine on first use'
+    description 'Settings reads metadata only. Enabling an engine is a personal preference, not an install or a grant. This is the successful path. A disabled or revoked pin leaves the plate editable. Failure never triggers a model upload or another engine.'
+    variant sequence
+    user -> app 'Enable in Settings'
+    user -> app 'Slice one plate'
+    app -> verifier 'Check grant and pin'
+    app <- verifier 'Verified assets'
+    app -> sdk 'Plate and approved assets'
+    sdk -> runtime 'Run isolated job'
+    sdk <- runtime 'Bounded output'
+    app <- sdk 'Artifact and recipe'
+    user <- app 'Preview locally'
+  }
+
+  view beta {
+    title 'Independent printer fixtures'
+    description 'Examples of qualification inputs, not a compatibility list. The same U1 plate exercises two engines. Each uses its own profiles and native reference. One passing result cannot stand in for the other.'
+    include prusa, bambu, orca, snapmaker, elegoo, u1, centauri, h3c, prusaPlate
+    exclude element.kind = engine -> element.kind = engine
+    autoLayout LeftRight
+  }
+
+  view expansion {
+    title 'Engine family tree'
+    description 'All nine distributions use the same public protocol. Arrows show source ancestry, not runtime dependencies. QIDI Studio and OrcaSlicer are siblings. Flash Studio Desktop was formerly Orca-Flashforge.'
+    include element.kind = engine
+    exclude nativeTool
+    autoLayout LeftRight
+  }
+
+  view qualification {
+    title 'Qualification for one build and target'
+    description 'Compare each candidate to its own native reference. A report is evidence, not a release or permission to run. An unexplained difference or resource failure blocks that combination.'
+    include inputs, native, browser, compare, limits, evidence
+    autoLayout TopBottom
+  }
+}

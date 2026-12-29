@@ -21,7 +21,7 @@ test('an ordered view follows flow IDs, not layout order, and preserves replies'
   assert.throws(() => markdown({ ...view, flow: [['one', 'two']] }), /single ordered step/)
 })
 
-test('a model change requires regeneration, and removed views leave no orphan page', t => {
+function fixture(t) {
   const cwd = mkdtempSync(join(tmpdir(), 'architecture-'))
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
   const readme = join(cwd, 'README.md')
@@ -35,6 +35,23 @@ test('a model change requires regeneration, and removed views leave no orphan pa
     const result = run('--write')
     assert.equal(result.status, 0, result.stderr)
   }
+  return { cwd, readme, model, run, generate }
+}
+
+test('the index and individual pages distinguish today from the target', t => {
+  const { cwd, readme, model, run, generate } = fixture(t)
+  generate()
+  const original = readFileSync(readme, 'utf8')
+  assert.match(original, /## Today\n\n### Services\n\n- \[As built\]\(docs\/diagrams\/running\.md\)/)
+  assert.match(original, /## Target\n\n### Services\n\n- \[Detail\]\(docs\/diagrams\/target\.md\)/)
+  assert.match(readFileSync(join(cwd, 'docs/diagrams/target.md'), 'utf8'), /^# Target: Detail$/m)
+  writeFileSync(model, readFileSync(model, 'utf8').replace('Today / Services', 'Services'))
+  assert.match(run('--write').stderr, /Use Today .* or Target/)
+  assert.equal(readFileSync(readme, 'utf8'), original)
+})
+
+test('a model change requires regeneration without changing files during checks', t => {
+  const { readme, model, run, generate } = fixture(t)
   generate()
   const original = readFileSync(readme, 'utf8')
   writeFileSync(model, readFileSync(model, 'utf8').replace('Prepares a plate', 'Arranges a plate'))
@@ -44,6 +61,11 @@ test('a model change requires regeneration, and removed views leave no orphan pa
   assert.equal(readFileSync(readme, 'utf8'), original)
   generate()
   assert.match(readFileSync(readme, 'utf8'), /Arranges a plate/)
+})
+
+test('only generated pages can be cleaned up as orphans', t => {
+  const { cwd, run, generate } = fixture(t)
+  generate()
   const extra = join(cwd, 'docs/diagrams/obsolete.md')
   cpSync(join(cwd, 'docs/diagrams/target.md'), extra)
   assert.match(run('--check').stderr, /obsolete.md/)

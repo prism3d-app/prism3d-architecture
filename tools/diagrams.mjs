@@ -8,6 +8,29 @@ const begin = '<!-- BEGIN generated views -->'
 const end = '<!-- END generated views -->'
 const notice = '<!-- Generated from architecture/. Do not edit this page directly. -->'
 
+function topicLinks(pages) {
+  const groups = Map.groupBy(pages, view => view.folder.title)
+  const sections = []
+  for (const name of [...groups.keys()].sort()) {
+    sections.push(`### ${name}`)
+    const links = groups.get(name).map(view => `- [${view.title}](${directory}/${view.id}.md)`)
+    sections.push(links.join('\n'))
+  }
+  return sections.join('\n\n')
+}
+
+function perspective(view) {
+  const name = view.folder.parent?.title
+  assert(name === 'Today' || name === 'Target', `Use Today / Topic or Target / Topic for ${view.id}`)
+  return name
+}
+
+function navigation(pages) {
+  const groups = Map.groupBy(pages, perspective)
+  return ['Today', 'Target'].filter(name => groups.has(name))
+    .map(name => `## ${name}\n\n${topicLinks(groups.get(name))}`).join('\n\n')
+}
+
 function filesFor(model) {
   const readme = readFileSync('README.md', 'utf8')
   const parts = readme.split(/<!-- (?:BEGIN|END) generated views -->/)
@@ -15,15 +38,13 @@ function filesFor(model) {
     'Expected one README view block')
   const index = model.view('index').$view
   const files = new Map()
-  const links = []
-  for (const { $view: view } of model.views()) {
-    if (view.id === 'index') continue
+  const pages = [...model.views()].filter(view => view.id !== 'index')
+  for (const view of pages) {
     assert.match(view.id, /^[a-z][a-z0-9-]*$/)
     const path = `${directory}/${view.id}.md`
-    links.push(`- [${view.title}](${path})`)
-    files.set(path, `${notice}\n\n# ${view.title}\n\n${markdown(view)}\n\n[All views](../../README.md)\n`)
+    files.set(path, `${notice}\n\n# ${perspective(view)}: ${view.title}\n\n${markdown(view.$view)}\n\n[All views](../../README.md)\n`)
   }
-  const block = [`## ${index.title}`, markdown(index), '## Explore the model', links.sort().join('\n')].join('\n\n')
+  const block = [`## ${index.title}`, markdown(index), navigation(pages)].join('\n\n')
   files.set('README.md', `${parts[0]}${begin}\n${block}\n${end}${parts[2]}`)
   return files
 }

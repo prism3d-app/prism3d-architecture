@@ -1,0 +1,166 @@
+model {
+  compose = artifact 'Compose or Helm'
+  proxy = process 'Caddy'
+  server = process 'Workshop process'
+  projectServer = process 'Projects process'
+  standalone = process 'Standalone Filament'
+  host = module 'Host'
+  machines = module 'Machines'
+  filament = module 'Filament'
+  queue = module 'Production queue' {
+    #optional
+  }
+  projects = module 'Projects service'
+  storage = module 'Storage'
+  jobs = module 'Server slicer jobs' {
+    #optional
+  }
+
+  compose -> workshop 'Deploys'
+  workshop -> proxy 'Public entry'
+  proxy -> server 'Host and workshop APIs'
+  proxy -> projectServer 'Admitted Workspace routes'
+  projectServer -> server 'Check connected targets'
+  server -> projectServer 'Private staging interface'
+  server -> host 'Sign-in and grants'
+  server -> machines 'Equipment'
+  server -> filament 'Bundled inventory'
+  server -> queue 'Workflow profile only'
+  standalone -> host 'Local identity'
+  standalone -> filament 'Inventory module'
+  projectServer -> projects 'Library'
+  projectServer -> storage 'Managed bytes'
+  projectServer -> jobs 'Optional queue'
+
+  accessDB = store 'Profiles and grants'
+  machineDB = store 'Equipment and jobs'
+  inventory = store 'Workshop inventory'
+  productionDB = store 'Requests and reservations'
+  revisionDB = store 'Library revisions'
+  registry = store 'Storage registry'
+  jobDB = store 'Server job state'
+  host -> accessDB 'Owns'
+  machines -> machineDB 'Owns'
+  filament -> inventory 'Owns'
+  queue -> productionDB 'Reads queue'
+  projects -> revisionDB 'Owns'
+  projects -> storage 'Object contract'
+  storage -> registry 'Owns'
+  storage -> destinations 'Manages bytes'
+  jobs -> jobDB 'Owns'
+
+  printersUI -> machines 'Authorized operations'
+  machines -> printer 'One session per printer'
+  machines -> filament 'Material and usage facts'
+  filamentUI -> filament 'Inventory operations'
+  host -> machines 'Grants'
+  host -> filament 'Grants'
+  projects -> jobs 'Schedules jobs'
+  jobs -> machines 'Optional target check'
+  queue -> host 'Check viewer access'
+
+  // Target composition is not the current package topology.
+  release = process 'One process per release'
+  domains = module 'Selected domain modules'
+  observations = module 'Observations owner'
+  automations = worker 'Automations worker'
+  supervisor = system 'Supervisor App'
+  production = module 'Production'
+  compose -> release 'Deploys'
+  supervisor -> release 'Ingress'
+  release -> host 'Local authority'
+  release -> domains 'In-process contracts'
+  domains -> observations 'Sampled measurements'
+  domains -> automations 'Registered triggers'
+}
+
+views 'Today / Workshop' {
+  view deployment {
+    title 'Bundled deployment'
+    description 'The Workshop and Projects processes are separate today. Caddy publishes one entry point. The two private interfaces are not browser routes. Omitting Projects removes that process and its integrations.'
+    include compose, workshop, proxy, server, projectServer
+    autoLayout TopBottom
+  }
+
+  view owners {
+    title 'Workshop data owners'
+    description 'Each installed owner has its own SQLite file or PostgreSQL database. Access checks and material facts cross contracts, never shared tables. Production exposes a read-only queue in the workflow profile, not dispatch.'
+    include host, machines, filament, queue, accessDB, machineDB, inventory, productionDB
+    autoLayout TopBottom
+  }
+
+  view storage {
+    title 'Projects data and managed storage'
+    description 'Projects authorizes logical revisions. Storage manages immutable bytes and its own registry, not the filament catalog. The optional job queue has a separate database. Local files and S3 are destinations, not metadata stores.'
+    include projectServer, projects, storage, jobs, revisionDB, registry, destinations, jobDB
+    autoLayout TopBottom
+  }
+
+  dynamic view access {
+    title 'Access to a private Library file'
+    description 'Bundled API success path. Caddy discards caller-supplied identity before checking the Host session. Projects must still authorize the requested revision. Missing authority stops the read before any object access.'
+    variant sequence
+    user -> proxy 'Request revision'
+    proxy -> host 'Verify session'
+    proxy <- host 'Profile and role'
+    proxy -> projects 'Forward without cookie'
+    projects -> projects 'Check file access'
+    projects -> storage 'Read managed object'
+    projects <- storage 'Object bytes'
+    proxy <- projects 'Verified file'
+    user <- proxy 'Download'
+  }
+
+  view modules {
+    title 'Modules and optional integrations'
+    description 'Workshop hosts Machines, Filament, Host and the optional read-only Production queue. The separate Projects process can use search providers for Discover. Model-provider configuration belongs to Host. Neither search nor AI is required to run a workshop.'
+    include server, host, machines, filament, queue, ai, projectServer, projects, search
+    exclude host -> machines, host -> filament, queue -> host, machines -> filament, server -> projectServer, projectServer -> server
+    autoLayout LeftRight
+  }
+
+  view standalone {
+    title 'Standalone Filament'
+    description 'This is an alternative installation, not a client of the Workshop process. The same Filament module uses local sign-in, separate databases and the same read-only catalog. No printer sessions or Projects service are required.'
+    include standalone, host, accessDB, filament, inventory, snapshot
+    autoLayout TopBottom
+  }
+
+  view equipment {
+    title 'Printer sessions and inventory facts'
+    description 'Only Machines owns printer sessions. A connected target check is not a print command. Material and usage records flow to Filament, which owns stock. Home Assistant power and place bindings have distinct permissions. Printer details use a separate build-time OFDB extract.'
+    include printersUI, jobs, machines, printer, assistant, filament, ofdb, printerData
+    autoLayout TopBottom
+  }
+
+  view identity {
+    title 'Identity and local authority'
+    description 'The Host verifies a session and applies local grants. Local passkeys need no external provider. Direct sign-in and a separately configured hosted approval broker are optional alternatives. The broker is not a proxy for workshop traffic.'
+    include user, host, identity, providers, accessDB
+    autoLayout TopBottom
+  }
+}
+
+views 'Target / Workshop' {
+  dynamic view handoff {
+    title 'From saved artifact to confirmed dispatch'
+    description 'Saving does not queue a print. The submitter must separately confirm the exact job and printer. A missing grant, changed input or failed readiness check stops dispatch. Only Machines communicates with the printer.'
+    variant sequence
+    user -> projects 'Save a slice'
+    projects -> projects 'Validate and store'
+    user -> production 'Submit a job'
+    production -> projects 'Protect exact input'
+    production -> machines 'Check readiness'
+    user -> production 'Confirm dispatch'
+    production -> machines 'Offer confirmation'
+    machines -> machines 'Recheck authority'
+    machines -> printer 'Dispatch'
+  }
+
+  view composition {
+    title 'Release composition'
+    description 'The target is one application process per release, not one server per module. Observations and the Automations worker are not active in the current packages. Supervisor packaging is a target distinct from connecting Home Assistant as a device provider.'
+    include compose, supervisor, release, host, domains, observations, automations
+    autoLayout TopBottom
+  }
+}
