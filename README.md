@@ -69,6 +69,12 @@ flowchart TB
 
 ## Target
 
+### CAD
+
+- [Evaluate independently editable bodies](docs/diagrams/cad-evaluation.md)
+- [Run an approved geometry extension](docs/diagrams/cad-execution.md)
+- [From editable sources to printable parts](docs/diagrams/cad-handoff.md)
+
 ### Engine development
 
 - [Public slicing SDK and Slic3r adapter SDK](docs/diagrams/adapters.md)
@@ -94,6 +100,7 @@ flowchart TB
 | Why model these boundaries? | [Ecosystem decisions](docs/adr/README.md) · [Shared engineering principles](docs/principles.md) |
 | What runs together and who can write what? | [Release and owner map](docs/ecosystem.md) · [Application contracts](https://github.com/prism3d-app/prism3d/blob/main/docs/development/module-contracts.md) |
 | What reaches the workshop from the catalog? | [Public catalog](https://github.com/prism3d-app/prism3d-filament-catalog) · [Image and runtime boundary](docs/catalog.md) |
+| Who owns the editable design and its printable bodies? | [Hybrid CAD decision](docs/adr/0003-hybrid-cad.md) · [CAD initiative](https://github.com/prism3d-app/prism3d-architecture/issues/18) |
 | Who owns the plate, Settings and consent? | [Prism3D Slicer app](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0034-slicing.md) |
 | What does an adapter return? | [Headless SDK and engine architecture](https://github.com/prism3d-app/prism3d-slicer/blob/main/docs/engine-architecture.md) |
 | Who verifies a package? | [Extensions](https://github.com/prism3d-app/prism3d-extensions) · [Host trust policy](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0036-extension-store.md) |
