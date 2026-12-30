@@ -14,3 +14,7 @@
   changes and commit only intentional model, documentation and tooling changes.
 - Keep public views self-contained. Do not include secrets, private repository
   contents, workshop data or agent credits. Follow [NOTICE.md](NOTICE.md).
+- Before pushing, fetch `origin/main` and run
+  `repowise health check origin/main...HEAD --fail-on introduced --fail-at medium`
+  with Repowise 0.66.0 on the exact candidate commit. Fix blocking findings
+  and record the version and result. Do not push if the check cannot run.
