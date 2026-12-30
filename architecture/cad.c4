@@ -1,0 +1,62 @@
+model {
+  cadSdk = library 'Prism CAD SDK'
+  solidAdapter = library 'Solid adapter'
+  meshAdapter = library 'Mesh adapter'
+  alternateAdapter = library 'Alternative adapter' {
+    #optional
+  }
+  evaluation = artifact 'Geometry and provenance'
+  cadRuntime = worker 'Isolated CAD worker'
+
+  // Capability contracts, not a list of installed engines or the order of execution.
+  geometry -> cadSdk 'Selected inputs and recipe'
+  consumer -> cadSdk 'Same public contract'
+  cadSdk -> solidAdapter 'Solid operations'
+  cadSdk -> meshAdapter 'Mesh composition'
+  cadSdk -> alternateAdapter 'Qualified capability'
+  solidAdapter -> evaluation 'Solid result'
+  meshAdapter -> evaluation 'Mesh result'
+  alternateAdapter -> evaluation 'Same result contract'
+}
+
+views 'Target / CAD' {
+  view cad-evaluation {
+    title 'Evaluate independently editable bodies'
+    description 'The caller keeps the sources and history. The SDK evaluates only the requested operations, checks the result and returns it to the caller. Adapters illustrate choices by capability, not available packages.'
+    include geometry, consumer, cadSdk, solidAdapter, meshAdapter, alternateAdapter, evaluation
+    autoLayout TopBottom
+  }
+
+  dynamic view cad-execution {
+    title 'Run an approved geometry extension'
+    description 'One successful browser invocation. Prism3D grants access, checks qualification and uses the shared verifier. The isolated worker owns no design state. Cancellation or withdrawal discards the reply without substituting an engine.'
+    variant sequence
+    geometry -> app 'Request capability and build'
+    app -> app 'Check grant and qualification'
+    app -> verifier 'Verify exact package pin'
+    app <- verifier 'Verified assets'
+    geometry <- app 'Authorized runner'
+    geometry -> cadSdk 'Bounded inputs and recipe'
+    cadSdk -> cadRuntime 'Run through granted runner'
+    cadSdk <- cadRuntime 'Result and diagnostics'
+    geometry <- cadSdk 'Validated result and provenance'
+    geometry -> geometry 'Check access, state and recipe'
+  }
+
+  dynamic view cad-handoff {
+    title 'From editable sources to printable parts'
+    description 'CAD saves sources and a separate result in one revision. Slicer reads only current output bodies for manufacturing, never the feature history. A joined figure is one body. A detachable base keeps its own identity and placement.'
+    variant sequence
+    cad -> geometry 'Person or agent command'
+    geometry -> geometry 'Check access, turn and state'
+    geometry -> cadSdk 'Evaluate affected bodies'
+    geometry <- cadSdk 'Checked geometry and provenance'
+    geometry -> geometry 'Validate fit and connectivity'
+    cad <- geometry 'Sources, recipe and current bodies'
+    cad -> projects 'Save design'
+    cad <- projects 'Revision ID'
+    slicer -> projects 'Open selected revision by ID'
+    slicer <- projects 'Saved design bytes'
+    slicer -> slicer 'Check freshness and map body IDs'
+  }
+}

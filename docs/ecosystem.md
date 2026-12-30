@@ -23,6 +23,19 @@ the workshop. The separate experimental custom Rust engine is not
 needed to build, test or install the application. No private checkout is
 required to reproduce these views.
 
+### Proposed CAD boundaries
+
+[Today](diagrams/editors.md), CAD already has a browser session and Projects
+stores revisions. [ARCH-0003](adr/0003-hybrid-cad.md) proposes an independent
+evaluation library, not a new workshop service or an installed engine.
+
+| Target owner | Responsibility | Boundary |
+| --- | --- | --- |
+| Prism3D CAD | Editable sources, composition, commands, history and the agent experience | The session accepts edits and results. Host controls permissions and model requests. |
+| Prism CAD (`prism3d-cad`, proposed) | [Public SDK](diagrams/cad-evaluation.md), operation contracts, adapters and qualification | Evaluates selected inputs without owning files, sessions or credentials. Original engine research is an optional provider, not a build requirement. |
+| Extensions | [Verified package execution](diagrams/cad-execution.md) | The host supplies the grant. The current `serial-v1` runtime is not a CAD runtime. |
+| Projects and Slicer | [Saved design handoff](diagrams/cad-handoff.md) | Projects authorizes and stores the revision. Slicer maps current outputs to plate objects and owns print settings. |
+
 ### Where the slicing experiment runs
 
 `prism3d-slicer` owns the [frozen build and native reference](https://github.com/prism3d-app/prism3d-slicer/tree/main/engines/orca).
