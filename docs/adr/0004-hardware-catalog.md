@@ -182,12 +182,17 @@ hardware observation. Bed temperature per plate is a preset value.
 
 ### Publish once, adopt separately
 
-A reviewed change permits a tagged release: one index per kind of entry,
-their schemas, a manifest, the license and source credits. The application build
+A reviewed change permits a tagged release in the shape of the Filament
+catalog's: one database file with a fixed schema, and a manifest with
+the license, the source credits and each file's digest. One shape means
+the application fetches, checks and reads both catalogs the same way.
+The two stay separate releases, because each changes its schema on its
+own schedule and a reader takes exactly one. Their tables share no name,
+so they can be read together, and advice per material joins to the
+Filament catalog's types. The application build
 [selects a tag and digest](../diagrams/hardware-use.md), checks them and
-bundles the index for both shells. It does not follow `latest`, and
-nothing is fetched at run time. The index is small and read in the
-browser, so it is JSON rather than a database. A reading from Machines
+bundles the release for both shells. It does not follow `latest`, and
+nothing is fetched at run time. A reading from Machines
 is compared with the selection and never written into the catalog.
 Prepared work records the catalog release it used. Extensions may verify
 or cache such an artifact if that delivery is later adopted; it curates
@@ -221,6 +226,9 @@ license is not read.
 - **Resellers' terms.** Several limit their content to personal use
   without naming automated reading. Whether reading facts alone is
   within that is decided per reseller in the terms record.
+- **Reading in the browser.** The release is a database file. Whether
+  the browser shell reads it through the application or from an index
+  the build derives from it is decided with the application.
 - **Shared collection code.** The access checks and paced fetching start
   as a copy of the Filament catalog's. Whether both should share one
   package waits until the hardware collector has settled.
