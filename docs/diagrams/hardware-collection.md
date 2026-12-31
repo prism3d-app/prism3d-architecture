@@ -2,12 +2,13 @@
 
 # Target: Hardware sources and review
 
-Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
+Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at community grade. A scheduled run rechecks quoted sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
 
 ```mermaid
 flowchart TB
   n_profiles["Pinned slicer profiles"]
   n_makers["Makers"]
+  n_resellers["Resellers"]
   n_hardwareAccess["Robots and terms record"]
   n_oci["GHCR catalog artifact"]
   n_contributors["Contributors"]
@@ -17,6 +18,7 @@ flowchart TB
   n_hardwareConflicts["Published conflicts"]
   n_profiles -->|"Comparisons and gaps"| n_hardwareCollect
   n_makers -->|"Documents, where allowed"| n_hardwareCollect
+  n_resellers -->|"Seed values, read once"| n_hardwareCollect
   n_hardwareAccess -->|"Which sites may be read"| n_hardwareCollect
   n_oci -->|"Material type IDs"| n_hardwareCollect
   n_contributors -->|"Entries with a graded source"| n_hardwareReview

@@ -117,14 +117,37 @@ A value takes the best grade among its sources. The catalog publishes
 the grade and a reader chooses which it accepts. Missing is unknown, not
 unsupported.
 
-Collect makers' specifications automatically where that is allowed:
-find a maker's documents and pages, fetch them, and read them with a
-reader per maker over shared checks. Prefer a document a maker publishes
-to be read, such as a specification sheet or a manual, to a store page.
-Before fetching, obey the site's robots.txt and a recorded review of its
-terms. Where the terms refuse automated reading, ask the maker, and
-until it agrees take that maker's entries from contributors only. Send
-an honest user agent and never disguise the collector.
+A reseller's page is not a maker's. A value read from one is community
+grade and names the reseller. It seeds an entry where a maker cannot yet
+be read, and is removed once a maker's document or a contributor
+confirms the value. Where the two disagree the maker's value stands and
+the difference is reviewed. A reseller may remain a place to buy.
+
+Collect makers' specifications automatically where that is allowed, in
+[these steps](../diagrams/hardware-collection.md):
+
+1. **Access.** Before fetching, obey the site's robots.txt and a
+   recorded review of its terms. Send an honest user agent and never
+   disguise the collector.
+2. **Discover.** List a maker's products and documents from its sitemap,
+   its documents index, or a store interface it opens to automated
+   clients.
+3. **Fetch.** Prefer a document a maker publishes to be read, such as a
+   specification sheet or a manual, to a store page. Keep what was
+   fetched with its address, date and digest.
+4. **Extract.** A reader per maker turns a document into values, each
+   with the words it came from. Structured sources have a written
+   reader. A language model may read prose and PDFs; its value stands
+   only where a check finds the quoted words in the document.
+5. **Propose.** Each run proposes one change per maker. Nothing is
+   published unreviewed.
+6. **Recheck.** A scheduled run reads quoted sources again and reports a
+   value whose source changed or is gone.
+
+Where a maker's terms refuse automated reading, ask the maker. Until it
+agrees, take its entries from contributors, and seed them once from a
+reseller whose own robots.txt and terms allow it. A reseller is not read
+again on the schedule.
 
 Read slicer profiles at a pinned revision, resolving their own
 inheritance, only to compare and to find makers and models not yet
@@ -196,7 +219,13 @@ license, as the PrusaSlicer settings repositories do today, is not read.
 - **Keep-outs.** Makers rarely publish them, so many printers will have
   an outline and unknown keep-outs while profile-only values wait.
 - **Makers that refuse automated reading.** Whether each agrees, and how
-  far contributors cover those that do not.
+  far contributors and resellers cover those that do not.
+- **Resellers' terms.** Several limit their content to personal use
+  without naming automated reading. Whether reading facts alone is
+  within that is decided per reseller in the terms record.
+- **Shared collection code.** The access checks and paced fetching start
+  as a copy of the Filament catalog's. Whether both should share one
+  package waits until the hardware collector has settled.
 - **Storefronts that turn automated clients away.** Whether the
   interface they offer to automated clients returns specifications.
 - **Other equipment.** Standalone dryers and other equipment that is not
@@ -210,7 +239,8 @@ model lists that can drift. Kits and aftermarket parts, which no slicer
 profile describes, have a place. It costs a second producer to run, a
 second pin to review in the application, a new contract on Filament type
 IDs, and review of what people contribute. Coverage grows one maker's
-reader, one permission and one contribution at a time.
+reader, one permission and one contribution at a time, starting with a
+printer maker and two parts makers that allow reading.
 
 ### Confirmation
 
@@ -229,7 +259,8 @@ Before widening scope, and without changing a Today view:
    aftermarket hotend that fits both it and an older printer, and show
    each value's grade.
 5. Show collection refusing a page its site's robots.txt disallows and
-   a site whose terms refuse automated reading.
+   a site whose terms refuse automated reading, and a reseller's value
+   replaced when a maker's document states it.
 6. Have the application build refuse a wrong digest, an unknown schema
    and an unknown material type ID, and keep working on the previous pin.
 7. Complete the license inventory for each source, and show that a
