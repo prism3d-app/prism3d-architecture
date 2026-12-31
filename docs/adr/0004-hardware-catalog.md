@@ -1,4 +1,4 @@
-# Publish printers, plates and nozzles from a reviewed hardware catalog
+# Publish printers and their parts from a sourced hardware catalog
 
 - Status: proposed
 - Deciders: coffeehorn
@@ -23,7 +23,10 @@ they relate to filament types and engine presets?
 - Selection works without a printer, a server, an engine or a network.
 - A preset in a slicer bundle is not a statement about physical hardware,
   nor evidence that Prism3D can slice for or dispatch to it.
-- Every value names its source. A disagreement stays visible.
+- Every value names its source and how far to trust it. A disagreement
+  stays visible.
+- People can add what no maker publishes, as a builder of a kit must.
+- A maker's site is read automatically only where its terms allow.
 - Nobody maintains a printer × plate × nozzle × filament table.
 - Others can reuse the catalog, as they can the Filament catalog.
 - Permission to redistribute is reviewed per source, not assumed from
@@ -45,30 +48,40 @@ release.
 
 ### The catalog owns hardware facts
 
-It has five kinds of entry, each with its own versioned schema, and
-shared vocabularies for surfaces, nozzle materials, plate formats and
-nozzle interfaces:
+It has eight kinds of entry, each with its own versioned schema:
 
-- A **printer** has a printable outline in machine coordinates, an origin,
-  a build height and fixed keep-outs. It states its limits, its plate
-  format, its tool positions and the toolheads and material systems it
-  accepts, and what it ships with.
-- A **toolhead** states the filament diameters it takes, its nozzle
-  interface and its limits. A setup names a toolhead, a nozzle and a
-  filament diameter for each tool position, so positions may differ. A
-  position may have its own reachable outline.
-- A **nozzle** has an interface, a diameter, a **material** and a flow
-  class.
-- A **plate** has a format and one **surface** per side. A surface never
-  changes a printer's dimensions.
-- A **material system** feeds several filaments to a printer. It states
-  its slots, the spools it takes and the printers it fits.
+- A **printer** is a maker's product, an open design, or a vendor's kit
+  of a design. It has a printable outline in machine coordinates, an
+  origin, a build height and fixed keep-outs, its limits and its tool
+  positions. Sizes sold under one name are variants. A design ships with
+  nothing: its builder chooses the parts. A kit names the design and size
+  it builds and has stock parts of its own. One person's build is theirs
+  to describe in the application, not an entry.
+- A **toolhead** is the assembly at one tool position. A setup names what
+  sits at each position, so positions may differ in nozzle and filament
+  diameter, and a position may have its own reachable outline.
+- An **extruder** grips and pushes the filament.
+- A **hotend** melts it. It takes a nozzle, or has one built in.
+- A **nozzle** has a diameter, a material and a flow class. Some have
+  more built in, and say so.
+- A **plate** has one surface per side, and its maker's advice per
+  material.
+- A **material system** feeds several filaments to a printer.
+- An **add-on** is equipment outside the filament's path, such as a
+  chamber heater, with what it needs fitted first.
 
-A printer and a part meet through a format or an interface, not a list
-of pairs, so a new plate needs no change to each printer. Where a maker
-excludes a combination, record that exclusion. The maker that states a
-fit owns the statement: an upgrade toolhead from another maker lists the
-printers it fits.
+Makers sell these joined in different ways: a hotend with its nozzle, a
+toolhead that holds the heater, an extruder with a hotend. An entry says
+what it has built in; do not invent a separate part a maker does not sell.
+
+A printer and a part meet through a plate format, a nozzle interface or
+a hotend mount, not a list of pairs, so a new plate needs no change to
+each printer. These are shared vocabularies whose terms carry their own
+facts, such as a thread. Size alone does not settle a fit. Beyond the
+shared term, a part states what its own maker says of a printer: that it
+fits as sold, needs an adapter or a printed part, or does not fit, with
+the maker's caveat. How many material systems run at once is stated per
+printer.
 
 Fans, a chamber heater, an enclosure and filtration are capabilities of
 a printer: stock, optional, or stated absent. Unstated is unknown. An
@@ -76,36 +89,50 @@ optional capability is a choice in a setup, as a plate is.
 
 Record every data point a maker states, whether or not Slicer reads it.
 Give a field its own type where a reader depends on it; keep the rest as
-named properties with a unit and evidence, from a shared vocabulary.
+named properties with a unit and source, from a shared vocabulary. Keep
+where a part is sold, never its price or stock.
 
-Collection proposes each identity from the maker's own product name and
-identifier, with aliases to every source's model and variant names. The
-review of that change approves it. Never create an identity by matching
-a display name or from a slicer profile alone. The catalog adopts the
-existing
+Each identity comes from the maker's own product name and identifier,
+with aliases to every source's model and variant names. The review of
+that change approves it. Never create an identity by matching a display
+name or from a slicer profile alone. The catalog adopts the existing
 [Printers model IDs](https://github.com/prism3d-app/prism3d/blob/main/apps/printers/service/src/printers/models.rs)
 unchanged and assigns new ones. Printers keeps protocol, drawing and
 every reading. Its per-model door sensor and chamber limit become
 catalog facts it reads. An ID, once published, is never reused.
 
-### Sources are candidates until reconciled
+### Every value has a graded source
 
-Collect makers' own specifications automatically: find each maker's
-product pages and documents, fetch them, and read them with a reader per
-maker over shared checks. Keep a value only with its hash or date read
-and the words that state it. Read slicer profiles at a pinned revision,
-resolving their own inheritance, to compare and to find makers and
-models not yet covered. Reconcile [one fact at a time](../diagrams/hardware-collection.md).
-Maker evidence outranks a profile. Where sources disagree and nothing
-settles it, hold the value back and publish the conflict with its sources
-until a recorded decision resolves it. Never average, widen or pick the
-larger envelope.
+Entries are files a person can write. Collection and contributors add
+them the same way, by a reviewed change, as the Open Filament Database
+takes contributions. Each value rests on a source of one of three grades:
 
-Each entry says whether it is **reviewed** against maker evidence or
-**derived** from agreeing profiles only. A profile's bed types are engine
-settings, so a plate or surface needs maker evidence. A derived printer
-may therefore have geometry and nozzle diameters and no plates. Missing
-is unknown, not unsupported. Copy no presets, G-code, textures, bed
+- **Quoted:** a maker's document and its own words for the value, which
+  a check finds in the document.
+- **Linked:** a maker's page that states the value, without the words.
+- **Community:** what an owner or builder reports, where no maker
+  publishes it.
+
+A value takes the best grade among its sources. The catalog publishes
+the grade and a reader chooses which it accepts. Missing is unknown, not
+unsupported.
+
+Collect makers' specifications automatically where that is allowed:
+find a maker's documents and pages, fetch them, and read them with a
+reader per maker over shared checks. Prefer a document a maker publishes
+to be read, such as a specification sheet or a manual, to a store page.
+Before fetching, obey the site's robots.txt and a recorded review of its
+terms. Where the terms refuse automated reading, ask the maker, and
+until it agrees take that maker's entries from contributors only. Send
+an honest user agent and never disguise the collector.
+
+Read slicer profiles at a pinned revision, resolving their own
+inheritance, only to compare and to find makers and models not yet
+covered. Reconcile [one fact at a time](../diagrams/hardware-collection.md).
+A maker's statement outranks a profile. Where sources disagree and
+nothing settles it, hold the value back and publish the conflict with
+its sources until a recorded decision resolves it. Never average, widen
+or pick the larger envelope. Copy no presets, G-code, textures, bed
 models, images or maker prose.
 
 ### Materials are referenced, not copied
@@ -117,8 +144,7 @@ type's ID. Collection checks each ID against a pinned Filament catalog
 release. Independent facts stay with their owners: a filament's need for
 a hardened nozzle is Filament's, a nozzle's material is this catalog's,
 and the application compares them locally. Guidance warns; it never
-blocks a choice or edits a preset. The first release reserves this
-guidance in its schema and may publish none.
+blocks a choice or edits a preset.
 
 The dependency runs one way. Published type IDs become a contract of the
 Filament catalog: renaming one needs the review a schema change does.
@@ -155,33 +181,36 @@ AGPL-3.0. Publish only facts: dimensions, compatibility and identifiers,
 each crediting its source. Publish none of a profile's structure, names
 of settings, presets or assets.
 
-A reviewed entry rests on maker evidence, so it is publishable on its
-own. Until the per-source inventory permits it, a value that only an
-AGPL profile states is used to propose candidates and expose conflicts,
-and is not published. A source that declares no license, as the
-PrusaSlicer settings repositories do today, is not read.
+A value with a graded source is publishable on its own. Until the
+per-source inventory permits it, a value that only a copyleft profile
+states is used to compare and to expose conflicts, and is not published.
+An open design's repository is copyleft too: record its facts with a
+link, and copy none of its text or drawings. A source that declares no
+license, as the PrusaSlicer settings repositories do today, is not read.
 
 ### Unresolved
 
-- **Profile-only values.** Whether a derived entry, whose values only
-  copyleft profiles state, may ship under the permissive license. Until
-  that is settled the first releases hold reviewed entries only.
-- **Derived entries in pickers.** The catalog publishes the tier. Whether
-  Slicer offers derived entries is the application's decision.
-- **Other equipment.** Standalone dryers and other equipment that is not
-  part of a printer's setup are out of scope until a consumer needs them.
+- **Profile-only values.** Whether a value only copyleft profiles state
+  may ship under the permissive license. Until that is settled no
+  release holds one.
 - **Keep-outs.** Makers rarely publish them, so many printers will have
   an outline and unknown keep-outs while profile-only values wait.
+- **Makers that refuse automated reading.** Whether each agrees, and how
+  far contributors cover those that do not.
+- **Storefronts that turn automated clients away.** Whether the
+  interface they offer to automated clients returns specifications.
+- **Other equipment.** Standalone dryers and other equipment that is not
+  part of a printer's setup are out of scope until a consumer needs them.
 
 ### Consequences
 
-Slicer, and later the standalone SDK's callers, read one reviewed source
+Slicer, and later the standalone SDK's callers, read one sourced catalog
 instead of per-engine tables. Printers and Slicer stop holding separate
-model lists that can drift. It costs a second producer to run, a second
-pin to review in the application and a new contract on Filament type IDs.
-Coverage starts small. Breadth would come from derived entries, which
-carry less than reviewed ones and wait on the license inventory; until
-then coverage grows one maker's reader at a time.
+model lists that can drift. Kits and aftermarket parts, which no slicer
+profile describes, have a place. It costs a second producer to run, a
+second pin to review in the application, a new contract on Filament type
+IDs, and review of what people contribute. Coverage grows one maker's
+reader, one permission and one contribution at a time.
 
 ### Confirmation
 
@@ -193,11 +222,17 @@ Before widening scope, and without changing a Today view:
 2. Add one non-Bambu printer whose sources disagree, and show the
    conflict, its lineage and the aliases to each source's differing
    native profiles.
-3. Add those printers' plates and stock nozzles with maker evidence, and
-   show a missing option and an out-of-catalog option reported apart.
-4. Have the application build refuse a wrong digest, an unknown schema
+3. Add those printers' plates and stock nozzles with a maker's
+   statement, and show a missing option and an out-of-catalog option
+   reported apart.
+4. Add an open design in two sizes, a vendor's kit of it and an
+   aftermarket hotend that fits both it and an older printer, and show
+   each value's grade.
+5. Show collection refusing a page its site's robots.txt disallows and
+   a site whose terms refuse automated reading.
+6. Have the application build refuse a wrong digest, an unknown schema
    and an unknown material type ID, and keep working on the previous pin.
-5. Complete the license inventory for each source, and show that a
+7. Complete the license inventory for each source, and show that a
    release holds no value the inventory does not permit and no asset.
 
 No printer is contacted and no package is distributed for this review.

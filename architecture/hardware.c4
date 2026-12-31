@@ -1,8 +1,9 @@
 model {
   profiles = system 'Pinned slicer profiles'
-  hardwareIdentity = artifact 'Approved hardware identities'
+  contributors = person 'Contributors'
   hardwareCollect = worker 'Hardware collection'
   hardwareReview = review 'Reviewed hardware change'
+  hardwareAccess = artifact 'Robots and terms record'
   hardwareReference = store 'Hardware records'
   hardwareConflicts = artifact 'Published conflicts'
   hardwareRelease = artifact 'Hardware catalog release'
@@ -11,10 +12,11 @@ model {
 
   // Candidates and evidence, never engine presets or assets.
   profiles -> hardwareCollect 'Candidate facts'
-  makers -> hardwareCollect 'Specifications, read automatically'
-  hardwareIdentity -> hardwareCollect 'Stable IDs and aliases'
+  makers -> hardwareCollect 'Documents, where allowed'
+  hardwareAccess -> hardwareCollect 'Which sites may be read'
+  contributors -> hardwareReview 'Entries with a graded source'
   oci -> hardwareCollect 'Material type IDs'
-  hardwareCollect -> hardwareReview 'Values and lineage'
+  hardwareCollect -> hardwareReview 'Quoted values and lineage'
   hardwareReview -> hardwareReference 'Git revision'
   hardwareReview -> hardwareConflicts 'Held-back values'
 
@@ -29,14 +31,14 @@ model {
 views 'Target / Hardware catalog' {
   view hardware-collection {
     title 'Hardware sources and review'
-    description 'Collection reads specifications published by makers and proposes entries; review approves each identity. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
-    include profiles, makers, hardwareIdentity, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
+    description 'Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
+    include profiles, makers, hardwareAccess, contributors, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
     autoLayout TopBottom
   }
 
   view hardware-use {
     title 'From hardware release to a chosen setup'
-    description 'The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, toolheads, nozzles, plates and material systems offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
+    description 'The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
     include hardwareReference, hardwareRelease, hardwarePin, imageBuild, hardwareBundle, slicer, machines
     autoLayout TopBottom
   }

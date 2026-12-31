@@ -7,7 +7,7 @@ and how to check it. Product-specific decisions stay with the product.
 - [ARCH-0001 — Generate GitHub views from one architecture model](0001-model-and-views.md)
 - [ARCH-0002 — Coordinate initiatives without moving delivery work](0002-initiative-ownership.md)
 - [ARCH-0003 — Compose independent bodies through a headless CAD SDK](0003-hybrid-cad.md)
-- [ARCH-0004 — Publish printers, plates and nozzles from a reviewed hardware catalog](0004-hardware-catalog.md)
+- [ARCH-0004 — Publish printers and their parts from a sourced hardware catalog](0004-hardware-catalog.md)
 
 Copy the [template](template.md), use the next `NNNN-short-title.md` and
 link it here. Never renumber. Qualify cross-repository references with

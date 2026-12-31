@@ -44,7 +44,7 @@ catalog. It is not a workshop service. Its
 
 | Target owner | Responsibility | Boundary |
 | --- | --- | --- |
-| Hardware catalog (`prism3d-hardware-catalog`, proposed) | [Reviewed printers, toolheads, nozzles, plates and material systems](diagrams/hardware-collection.md), model identities, source lineage and published conflicts | Publishes a versioned, permissively licensed index. It holds no presets, readings or material list, and refers to Filament catalog type IDs. |
+| Hardware catalog (`prism3d-hardware-catalog`, proposed) | [Printers and the parts that fit them](diagrams/hardware-collection.md), model identities, a graded source for each value, published conflicts and the record of which sites may be read | Publishes a versioned, permissively licensed index. It holds no presets, readings or material list, and refers to Filament catalog type IDs. |
 | Prism3D Slicer | [The chosen setup](diagrams/hardware-use.md), its comparison with readings and the pinned release | Bundles one reviewed release. Printers keeps equipment identity and readings. |
 | Slicer platform | Native presets and their qualification | Finds presets through the catalog's aliases. It never treats a preset as a hardware fact. |
 

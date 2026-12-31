@@ -2,7 +2,7 @@
 
 # Target: From hardware release to a chosen setup
 
-The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, toolheads, nozzles, plates and material systems offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.
+The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.
 
 ```mermaid
 flowchart TB
