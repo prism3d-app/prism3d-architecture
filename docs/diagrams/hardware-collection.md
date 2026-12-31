@@ -15,7 +15,7 @@ flowchart TB
   n_hardwareReview["Reviewed hardware change"]
   n_hardwareReference["Hardware records"]
   n_hardwareConflicts["Published conflicts"]
-  n_profiles -->|"Candidate facts"| n_hardwareCollect
+  n_profiles -->|"Comparisons and gaps"| n_hardwareCollect
   n_makers -->|"Documents, where allowed"| n_hardwareCollect
   n_hardwareAccess -->|"Which sites may be read"| n_hardwareCollect
   n_oci -->|"Material type IDs"| n_hardwareCollect

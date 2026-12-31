@@ -11,7 +11,7 @@ model {
   hardwareBundle = artifact 'Bundled hardware index'
 
   // Candidates and evidence, never engine presets or assets.
-  profiles -> hardwareCollect 'Candidate facts'
+  profiles -> hardwareCollect 'Comparisons and gaps'
   makers -> hardwareCollect 'Documents, where allowed'
   hardwareAccess -> hardwareCollect 'Which sites may be read'
   contributors -> hardwareReview 'Entries with a graded source'
