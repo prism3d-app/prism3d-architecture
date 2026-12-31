@@ -47,7 +47,7 @@ release.
 
 ### The catalog owns hardware facts
 
-It has eight kinds of entry, each with its own versioned schema:
+It has eight kinds of entry, each with its own schema:
 
 - A **printer** is a maker's product, an open design, or a vendor's kit
   of a design. It has a printable outline in machine coordinates, an
@@ -100,14 +100,23 @@ unchanged and assigns new ones. Printers keeps protocol, drawing and
 every reading. Its per-model door sensor and chamber limit become
 catalog facts it reads. An ID, once published, is never reused.
 
+### A value is data, stated once
+
+A measurement is a number and a unit from a fixed list, stated once, in
+the unit its source uses. A field's name carries no unit. A range states
+its two ends, and a value with no number is the maker's term. Each field
+has one unit that it is published in, so a reader compares numbers
+without converting them.
+
 ### Every value has a graded source
 
-Entries are files a person can write. Collection and contributors add
-them the same way, by a reviewed change. Each value rests on a source of one of three grades:
+Entries are files a person can write, in TOML. Collection and
+contributors add them the same way, by a reviewed change. A source names
+the fields it supports and keeps none of the document's words. Each value
+rests on a source of one of two grades:
 
-- **Quoted:** a maker's document and its own words for the value, which
-  a check finds in the document.
-- **Linked:** a maker's page that states the value, without the words.
+- **Quoted:** a maker's document states it, whether a script read the
+  document or a person did and typed the value in.
 - **Community:** what an owner or builder reports, where no maker
   publishes it.
 
@@ -133,17 +142,21 @@ Collect makers' specifications automatically where that is allowed, in
 3. **Fetch.** Prefer what a maker publishes to be read, such as a
    specification sheet, a manual or its wiki, to a store page. Keep
    what was fetched with its address, date and digest.
-4. **Extract.** A reader per maker turns a document into values, each
-   with the words it came from. Structured sources have a written
-   reader. A language model may read prose and PDFs; its value stands
-   only where a check finds the quoted words in the document.
+4. **Extract.** A reader per maker turns a document into values. It
+   finds a field by its label in a page or a table and reads the number
+   and unit beside it. A language model may read prose and PDFs; its
+   value stands only where the reader, or a person, confirms it in the
+   document.
 5. **Propose.** Each run proposes one change per maker. Nothing is
    published unreviewed.
 6. **Recheck.** A scheduled run reads quoted sources again and reports a
-   value whose source changed or is gone.
+   value whose source changed, no longer states it or is gone. The same
+   reader checks a contribution, so that collection and review cannot
+   disagree. It reports each value as matching, different or not found.
 
-Where a maker's terms refuse automated reading, ask the maker. Until it
-agrees, take its entries from contributors, and seed them once from a
+Where a maker's terms refuse automated reading, ask the maker. No script
+or tool reads it. Until it agrees, take its facts from contributors who
+type them in by hand, with none of its prose, and seed them once from a
 reseller whose own robots.txt and terms allow it. A reseller is not read
 again on the schedule.
 
@@ -184,7 +197,14 @@ hardware observation. Bed temperature per plate is a preset value.
 
 A reviewed change permits a tagged release in the shape of the Filament
 catalog's: one database file with a fixed schema, and a manifest with
-the license, the source credits and each file's digest. One shape means
+the license, the source credits and each file's digest. The database
+holds a row for each value, with its number or term and its unit, and
+rows for the sources each rests on, so that a reader can ask for values
+without unpacking entries.
+
+While the catalog is in alpha and nothing is released, its schema and
+tables change without a new version, and producer and readers change
+together. One shape means
 the application fetches, checks and reads both catalogs the same way.
 The two stay separate releases, because each changes its schema on its
 own schedule and a reader takes exactly one. Their tables share no name,
