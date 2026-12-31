@@ -1,0 +1,24 @@
+<!-- Generated from architecture/. Do not edit this page directly. -->
+
+# Target: From hardware release to a chosen setup
+
+The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, plates and nozzles offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.
+
+```mermaid
+flowchart TB
+  n_hardwareReference["Hardware records"]
+  n_hardwarePin["Reviewed hardware pin"]
+  n_machines["Machines"]
+  n_hardwareRelease["Hardware catalog release"]
+  n_imageBuild["Prism3D image build"]
+  n_hardwareBundle["Bundled hardware index"]
+  n_slicer["Slicer editor"]
+  n_hardwareReference -->|"One tagged snapshot"| n_hardwareRelease
+  n_hardwareRelease -->|"Index and manifest"| n_imageBuild
+  n_hardwarePin -->|"Tag and digest"| n_imageBuild
+  n_imageBuild -->|"Checked data and credits"| n_hardwareBundle
+  n_hardwareBundle -->|"Printers, plates, nozzles"| n_slicer
+  n_machines -->|"Observed setup"| n_slicer
+```
+
+[All views](../../README.md)

@@ -82,6 +82,11 @@ flowchart TB
 - [Engine family tree](docs/diagrams/expansion.md)
 - [Qualification for one build and target](docs/diagrams/qualification.md)
 
+### Hardware catalog
+
+- [Hardware sources and review](docs/diagrams/hardware-collection.md)
+- [From hardware release to a chosen setup](docs/diagrams/hardware-use.md)
+
 ### Slicing
 
 - [Local slicing in Prism3D](docs/diagrams/target.md)

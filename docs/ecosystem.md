@@ -36,6 +36,18 @@ evaluation library, not a new workshop service or an installed engine.
 | Extensions | [Verified package execution](diagrams/cad-execution.md) | The host supplies the grant. The current `serial-v1` runtime is not a CAD runtime. |
 | Projects and Slicer | [Saved design handoff](diagrams/cad-handoff.md) | Projects authorizes and stores the revision. Slicer maps current outputs to plate objects and owns print settings. |
 
+### Proposed hardware catalog boundaries
+
+[ARCH-0004](adr/0004-hardware-catalog.md) proposes a second reference
+catalog. It is not a workshop service. Its
+[repository](https://github.com/prism3d-app/prism3d-hardware-catalog) holds no data yet.
+
+| Target owner | Responsibility | Boundary |
+| --- | --- | --- |
+| Hardware catalog (`prism3d-hardware-catalog`, proposed) | [Reviewed printers, plates and nozzles](diagrams/hardware-collection.md), model identities, source lineage and published conflicts | Publishes a versioned, permissively licensed index. It holds no presets, readings or material list, and refers to Filament catalog type IDs. |
+| Prism3D Slicer | [The chosen setup](diagrams/hardware-use.md), its comparison with readings and the pinned release | Bundles one reviewed release. Printers keeps equipment identity and readings. |
+| Slicer platform | Native presets and their qualification | Finds presets through the catalog's aliases. It never treats a preset as a hardware fact. |
+
 ### Where the slicing experiment runs
 
 `prism3d-slicer` owns the [frozen build and native reference](https://github.com/prism3d-app/prism3d-slicer/tree/main/engines/orca).
