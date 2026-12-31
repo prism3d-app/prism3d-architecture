@@ -237,8 +237,7 @@ model lists that can drift. Kits and aftermarket parts, which no slicer
 profile describes, have a place. It costs a second producer to run, a
 second pin to review in the application, a new contract on Filament type
 IDs, and review of what people contribute. Coverage grows one maker's
-reader, one permission and one contribution at a time, starting with a
-printer maker and two parts makers that allow reading.
+reader, one permission and one contribution at a time.
 
 ### Confirmation
 
