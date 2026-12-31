@@ -10,10 +10,9 @@ Before choosing an engine, a person [chooses a printer, a build plate and
 a nozzle](https://github.com/prism3d-app/prism3d/issues/1869), offline and
 in either shell. The application holds [two reviewed rows](https://github.com/prism3d-app/prism3d/pull/1883)
 as a starter. No open catalog of printer hardware exists to build on, as
-the Open Filament Database was for filament. Slicer distributions ship
-machine profiles, but the same Creality Ender-3 V3 KE lists four nozzle
-sizes in [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer/blob/3c88cf761ea11187b6b7fb48b2e0dd85ddf8a49a/resources/profiles/Creality/machine/Creality%20Ender-3%20V3%20KE.json)
-and one in [Bambu Studio](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/resources/profiles/Creality/machine/Creality%20Ender-3%20V3%20KE.json).
+one did for filament. Slicer distributions ship machine profiles, but
+they disagree: two of them list four nozzle sizes and one for the same
+printer.
 
 Who owns hardware facts, how do they reach the application, and how do
 they relate to filament types and engine presets?
@@ -104,8 +103,7 @@ catalog facts it reads. An ID, once published, is never reused.
 ### Every value has a graded source
 
 Entries are files a person can write. Collection and contributors add
-them the same way, by a reviewed change, as the Open Filament Database
-takes contributions. Each value rests on a source of one of three grades:
+them the same way, by a reviewed change. Each value rests on a source of one of three grades:
 
 - **Quoted:** a maker's document and its own words for the value, which
   a check finds in the document.
@@ -209,7 +207,7 @@ per-source inventory permits it, a value that only a copyleft profile
 states is used to compare and to expose conflicts, and is not published.
 An open design's repository is copyleft too: record its facts with a
 link, and copy none of its text or drawings. A source that declares no
-license, as the PrusaSlicer settings repositories do today, is not read.
+license is not read.
 
 ### Unresolved
 
@@ -246,10 +244,10 @@ printer maker and two parts makers that allow reading.
 
 Before widening scope, and without changing a Today view:
 
-1. Regenerate the application's A1 mini and P1S rows from pinned inputs,
-   value for value, including the P1S height and keep-out that override
-   its family profile.
-2. Add one non-Bambu printer whose sources disagree, and show the
+1. Regenerate the application's two starter rows from pinned inputs,
+   value for value, including the height and keep-out that override one
+   row's family profile.
+2. Add one printer from another maker whose sources disagree, and show the
    conflict, its lineage and the aliases to each source's differing
    native profiles.
 3. Add those printers' plates and stock nozzles with a maker's
