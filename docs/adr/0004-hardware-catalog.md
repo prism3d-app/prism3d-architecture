@@ -183,7 +183,9 @@ hardware observation. Bed temperature per plate is a preset value.
 ### Publish once, adopt separately
 
 A reviewed change permits a tagged release: one index per kind of entry,
-their schemas, a manifest, the license and source credits. The application build
+their schemas, a manifest, the license and source credits. It is
+published to GHCR as a versioned OCI artifact, as the Filament catalog
+is. The application build
 [selects a tag and digest](../diagrams/hardware-use.md), checks them and
 bundles the index for both shells. It does not follow `latest`, and
 nothing is fetched at run time. The index is small and read in the
