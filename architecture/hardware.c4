@@ -9,7 +9,7 @@ model {
   hardwareConflicts = artifact 'Published conflicts'
   hardwareRelease = artifact 'GHCR hardware artifact'
   hardwarePin = artifact 'Reviewed hardware pin'
-  hardwareBundle = artifact 'Bundled hardware index'
+  hardwareBundle = artifact 'Bundled hardware catalog'
 
   // Candidates and evidence, never engine presets or assets.
   profiles -> hardwareCollect 'Comparisons and gaps'
@@ -23,7 +23,7 @@ model {
   hardwareReview -> hardwareConflicts 'Held-back values'
 
   hardwareReference -> hardwareRelease 'Versioned OCI artifact'
-  hardwareRelease -> imageBuild 'Index and manifest'
+  hardwareRelease -> imageBuild 'Database and manifest'
   hardwarePin -> imageBuild 'Tag and digest'
   imageBuild -> hardwareBundle 'Checked data and credits'
   hardwareBundle -> slicer 'Printers and their parts'
@@ -40,7 +40,7 @@ views 'Target / Hardware catalog' {
 
   view hardware-use {
     title 'From hardware release to a chosen setup'
-    description 'A release is published to GHCR as a versioned OCI artifact. The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
+    description 'A release is published to GHCR as a versioned OCI artifact. The application build selects a reviewed tag and digest and bundles it. The installation reads it as it reads the Filament catalog. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
     include hardwareReference, hardwareRelease, hardwarePin, imageBuild, hardwareBundle, slicer, machines
     autoLayout TopBottom
   }
