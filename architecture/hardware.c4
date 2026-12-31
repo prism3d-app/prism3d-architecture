@@ -1,0 +1,47 @@
+model {
+  profiles = system 'Pinned slicer profiles'
+  contributors = person 'Contributors'
+  resellers = system 'Resellers'
+  hardwareCollect = worker 'Hardware collection'
+  hardwareReview = review 'Reviewed hardware change'
+  hardwareAccess = artifact 'Robots and terms record'
+  hardwareReference = store 'Hardware records'
+  hardwareConflicts = artifact 'Published conflicts'
+  hardwareRelease = artifact 'Hardware catalog release'
+  hardwarePin = artifact 'Reviewed hardware pin'
+  hardwareBundle = artifact 'Bundled hardware index'
+
+  // Candidates and evidence, never engine presets or assets.
+  profiles -> hardwareCollect 'Comparisons and gaps'
+  makers -> hardwareCollect 'Documents, where allowed'
+  resellers -> hardwareCollect 'Seed values, read once'
+  hardwareAccess -> hardwareCollect 'Which sites may be read'
+  contributors -> hardwareReview 'Entries with a graded source'
+  oci -> hardwareCollect 'Material type IDs'
+  hardwareCollect -> hardwareReview 'Quoted values and lineage'
+  hardwareReview -> hardwareReference 'Git revision'
+  hardwareReview -> hardwareConflicts 'Held-back values'
+
+  hardwareReference -> hardwareRelease 'One tagged snapshot'
+  hardwareRelease -> imageBuild 'Index and manifest'
+  hardwarePin -> imageBuild 'Tag and digest'
+  imageBuild -> hardwareBundle 'Checked data and credits'
+  hardwareBundle -> slicer 'Printers and their parts'
+  machines -> slicer 'Observed setup'
+}
+
+views 'Target / Hardware catalog' {
+  view hardware-collection {
+    title 'Hardware sources and review'
+    description 'Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at community grade. A scheduled run rechecks quoted sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
+    include profiles, makers, resellers, hardwareAccess, contributors, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
+    autoLayout TopBottom
+  }
+
+  view hardware-use {
+    title 'From hardware release to a chosen setup'
+    description 'The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
+    include hardwareReference, hardwareRelease, hardwarePin, imageBuild, hardwareBundle, slicer, machines
+    autoLayout TopBottom
+  }
+}
