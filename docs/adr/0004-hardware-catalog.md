@@ -124,7 +124,11 @@ rests on a source of one of three grades, by who says so:
 
 A source is verifiable when it names a document that another person can
 open and find the value in. A value that cannot be verified so is
-user-reported, whoever it is said to come from. A value takes the best
+user-reported, whoever it is said to come from. Where the reader may
+not read a source, or cannot, a maintainer checks its values against it
+before the change is merged. The grade does not depend on who checked: a
+manufacturer's page with its attribution is official either way. No check
+approves a change by itself. A value takes the best
 grade among its sources. The catalog publishes the grade and a reader
 chooses which it accepts. Missing is unknown, not unsupported.
 
