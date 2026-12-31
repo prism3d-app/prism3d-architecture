@@ -130,9 +130,9 @@ Collect makers' specifications automatically where that is allowed, in
 2. **Discover.** List a maker's products and documents from its sitemap,
    its documents index, or a store interface it opens to automated
    clients.
-3. **Fetch.** Prefer a document a maker publishes to be read, such as a
-   specification sheet or a manual, to a store page. Keep what was
-   fetched with its address, date and digest.
+3. **Fetch.** Prefer what a maker publishes to be read, such as a
+   specification sheet, a manual or its wiki, to a store page. Keep
+   what was fetched with its address, date and digest.
 4. **Extract.** A reader per maker turns a document into values, each
    with the words it came from. Structured sources have a written
    reader. A language model may read prose and PDFs; its value stands
