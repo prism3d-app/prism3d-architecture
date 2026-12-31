@@ -73,6 +73,7 @@ flowchart TB
 
 - [Evaluate independently editable bodies](docs/diagrams/cad-evaluation.md)
 - [Run an approved geometry extension](docs/diagrams/cad-execution.md)
+- [Preview a sculpt stroke without editing the model](docs/diagrams/cad-stroke.md)
 - [From editable sources to printable parts](docs/diagrams/cad-handoff.md)
 
 ### Engine development

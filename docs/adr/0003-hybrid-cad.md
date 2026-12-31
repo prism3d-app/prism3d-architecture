@@ -46,7 +46,9 @@ and requests. Neither an agent nor a document can authorize an engine.
 Keep ordered parametric steps alongside editable organic sources.
 Commit changed source bytes and their references together. Retain immutable
 assets needed by undo, redo and in-flight saves. A preview stroke is not
-a committed edit. Switching tools does not convert a body. Anchor the
+a committed edit. [ARCH-0005](0005-sculpt-preview.md) proposes how to show
+motion without giving the viewport edit authority.
+Switching tools does not convert a body. Anchor the
 pockets to named axes, not triangle positions in a particular mesh.
 
 ### The SDK owns evaluation

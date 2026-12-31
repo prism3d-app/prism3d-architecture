@@ -43,6 +43,27 @@ views 'Target / CAD' {
     geometry -> geometry 'Check access, state and recipe'
   }
 
+  dynamic view cad-stroke {
+    title 'Preview a sculpt stroke without editing the model'
+    description 'Proposed display path for one gesture. Repeat only input checks and drawing during motion. The viewport returns no geometry. With or without a preview, CAD checks the final command from the original source before one undoable edit.'
+    variant sequence
+    cad -> geometry 'Request preview for one selection'
+    geometry -> geometry 'Check revision, access and protection'
+    geometry -> cadSdk 'Prepare once in a disposable worker'
+    geometry <- cadSdk 'Display coefficients only'
+    cad <- geometry 'Current display data and limits'
+    cad -> viewport 'Upload once for one occurrence'
+    cad -> cad 'Check current input and exclusions'
+    cad -> viewport 'Latest stroke parameters'
+    viewport -> viewport 'Draw one provisional frame'
+    cad -> viewport 'Clear effect on stroke end'
+    cad -> geometry 'Submit final command, not pixels'
+    geometry -> cadSdk 'Rebuild from retained sources'
+    geometry <- cadSdk 'Checked result and evidence'
+    geometry -> geometry 'Recheck and adopt once'
+    cad <- geometry 'New authoritative drawing'
+  }
+
   dynamic view cad-handoff {
     title 'From editable sources to printable parts'
     description 'CAD saves sources and a separate result in one revision. Slicer reads only current output bodies for manufacturing, never the feature history. A joined figure is one body. A detachable base keeps its own identity and placement.'
