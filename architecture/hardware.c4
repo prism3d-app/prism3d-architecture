@@ -29,7 +29,7 @@ model {
 views 'Target / Hardware catalog' {
   view hardware-collection {
     title 'Hardware sources and review'
-    description 'Collection reads makers' own specifications and proposes entries; review approves each identity. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
+    description 'Collection reads specifications published by makers and proposes entries; review approves each identity. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
     include profiles, makers, hardwareIdentity, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
     autoLayout TopBottom
   }

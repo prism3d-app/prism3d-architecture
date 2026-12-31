@@ -2,7 +2,7 @@
 
 # Target: From hardware release to a chosen setup
 
-The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, plates and nozzles offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.
+The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, toolheads, nozzles, plates and material systems offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.
 
 ```mermaid
 flowchart TB
@@ -17,7 +17,7 @@ flowchart TB
   n_hardwareRelease -->|"Index and manifest"| n_imageBuild
   n_hardwarePin -->|"Tag and digest"| n_imageBuild
   n_imageBuild -->|"Checked data and credits"| n_hardwareBundle
-  n_hardwareBundle -->|"Printers, plates, nozzles"| n_slicer
+  n_hardwareBundle -->|"Printers and their parts"| n_slicer
   n_machines -->|"Observed setup"| n_slicer
 ```
 
