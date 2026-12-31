@@ -2,7 +2,7 @@
 
 # Target: Hardware sources and review
 
-Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at community grade. A scheduled run rechecks quoted sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
+Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at third-party grade. A scheduled run rechecks official sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
 
 ```mermaid
 flowchart TB
@@ -22,7 +22,7 @@ flowchart TB
   n_hardwareAccess -->|"Which sites may be read"| n_hardwareCollect
   n_oci -->|"Material type IDs"| n_hardwareCollect
   n_contributors -->|"Entries with a graded source"| n_hardwareReview
-  n_hardwareCollect -->|"Quoted values and lineage"| n_hardwareReview
+  n_hardwareCollect -->|"Extracted values and lineage"| n_hardwareReview
   n_hardwareReview -->|"Git revision"| n_hardwareReference
   n_hardwareReview -->|"Held-back values"| n_hardwareConflicts
 ```

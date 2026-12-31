@@ -113,22 +113,26 @@ without converting them.
 Entries are files a person can write, in TOML. Collection and
 contributors add them the same way, by a reviewed change. A source names
 the fields it supports and keeps none of the document's words. Each value
-rests on a source of one of two grades:
+rests on a source of one of three grades, by who says so:
 
-- **Quoted:** a maker's document states it, whether a script read the
-  document or a person did and typed the value in.
-- **Community:** what an owner or builder reports, where no maker
-  publishes it.
+- **Official:** the maker's own document states it, whether a script read
+  the document or a person did and typed the value in.
+- **Third-party:** another publisher states it, such as a reseller or an
+  independent reference.
+- **User-reported:** an owner or builder reports it from their own
+  measurement or build.
 
-A value takes the best grade among its sources. The catalog publishes
-the grade and a reader chooses which it accepts. Missing is unknown, not
-unsupported.
+A source is verifiable when it names a document that another person can
+open and find the value in. A value that cannot be verified so is
+user-reported, whoever it is said to come from. A value takes the best
+grade among its sources. The catalog publishes the grade and a reader
+chooses which it accepts. Missing is unknown, not unsupported.
 
-A reseller's page is not a maker's. A value read from one is community
-grade and names the reseller. It seeds an entry where a maker cannot yet
-be read, and is removed once a maker's document or a contributor
-confirms the value. Where the two disagree the maker's value stands and
-the difference is reviewed. A reseller may remain a place to buy.
+A third-party value names its publisher. A reseller's value seeds an
+entry where a maker cannot yet be read, and is removed once a maker's
+document or a contributor confirms it. Where a third party and the maker
+disagree the maker's value stands and the difference is reviewed. A
+reseller may remain a place to buy.
 
 Collect makers' specifications automatically where that is allowed, in
 [these steps](../diagrams/hardware-collection.md):
@@ -149,7 +153,7 @@ Collect makers' specifications automatically where that is allowed, in
    document.
 5. **Propose.** Each run proposes one change per maker. Nothing is
    published unreviewed.
-6. **Recheck.** A scheduled run reads quoted sources again and reports a
+6. **Recheck.** A scheduled run reads official sources again and reports a
    value whose source changed, no longer states it or is gone. The same
    reader checks a contribution, so that collection and review cannot
    disagree. It reports each value as matching, different or not found.
