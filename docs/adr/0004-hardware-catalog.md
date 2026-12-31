@@ -191,12 +191,14 @@ own schedule and a reader takes exactly one. Their tables share no name,
 so they can be read together, and advice per material joins to the
 Filament catalog's types. The application build
 [selects a tag and digest](../diagrams/hardware-use.md), checks them and
-bundles the release for both shells. It does not follow `latest`, and
-nothing is fetched at run time. A reading from Machines
+bundles the release. The installation reads it as it reads the Filament
+catalog: it opens the bundled file, checks it against its manifest and
+answers the application's questions from it. It does not follow
+`latest`, and nothing is fetched at run time. A reading from Machines
 is compared with the selection and never written into the catalog.
 Prepared work records the catalog release it used. Extensions may verify
 or cache such an artifact if that delivery is later adopted; it curates
-nothing. No live service is added.
+nothing. The catalog arrives with the image, not through a live lookup.
 
 ### A permissive license, and what it limits
 
@@ -226,9 +228,6 @@ license is not read.
 - **Resellers' terms.** Several limit their content to personal use
   without naming automated reading. Whether reading facts alone is
   within that is decided per reseller in the terms record.
-- **Reading in the browser.** The release is a database file. Whether
-  the browser shell reads it through the application or from an index
-  the build derives from it is decided with the application.
 - **Shared collection code.** The access checks and paced fetching start
   as a copy of the Filament catalog's. Whether both should share one
   package waits until the hardware collector has settled.
