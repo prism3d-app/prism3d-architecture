@@ -1,6 +1,6 @@
 model {
   profiles = system 'Pinned slicer profiles'
-  hardwareIdentity = artifact 'Curated hardware identities'
+  hardwareIdentity = artifact 'Approved hardware identities'
   hardwareCollect = worker 'Hardware collection'
   hardwareReview = review 'Reviewed hardware change'
   hardwareReference = store 'Hardware records'
@@ -11,7 +11,7 @@ model {
 
   // Candidates and evidence, never engine presets or assets.
   profiles -> hardwareCollect 'Candidate facts'
-  makers -> hardwareCollect 'Hashed, dated evidence'
+  makers -> hardwareCollect 'Specifications, read automatically'
   hardwareIdentity -> hardwareCollect 'Stable IDs and aliases'
   oci -> hardwareCollect 'Material type IDs'
   hardwareCollect -> hardwareReview 'Values and lineage'
@@ -22,21 +22,21 @@ model {
   hardwareRelease -> imageBuild 'Index and manifest'
   hardwarePin -> imageBuild 'Tag and digest'
   imageBuild -> hardwareBundle 'Checked data and credits'
-  hardwareBundle -> slicer 'Printers, plates, nozzles'
+  hardwareBundle -> slicer 'Printers and their parts'
   machines -> slicer 'Observed setup'
 }
 
 views 'Target / Hardware catalog' {
   view hardware-collection {
     title 'Hardware sources and review'
-    description 'A person curates each identity and its aliases. Pinned slicer profiles supply candidates; maker evidence outranks them. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
+    description 'Collection reads makers' own specifications and proposes entries; review approves each identity. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
     include profiles, makers, hardwareIdentity, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
     autoLayout TopBottom
   }
 
   view hardware-use {
     title 'From hardware release to a chosen setup'
-    description 'The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, plates and nozzles offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
+    description 'The application build selects a reviewed tag and digest and bundles the index. Slicer offers printers, toolheads, nozzles, plates and material systems offline in both shells. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
     include hardwareReference, hardwareRelease, hardwarePin, imageBuild, hardwareBundle, slicer, machines
     autoLayout TopBottom
   }
