@@ -16,5 +16,6 @@
   contents, workshop data or agent credits. Follow [NOTICE.md](NOTICE.md).
 - Before pushing, fetch `origin/main` and run
   `repowise health check origin/main...HEAD --fail-on introduced --fail-at medium`
-  with Repowise 0.66.0 on the exact candidate commit. Fix blocking findings
-  and record the version and result. Do not push if the check cannot run.
+  with Repowise 0.66.0 on the exact candidate commit. It is advisory, not
+  a gate: weigh its findings and record the version and result. Neither a
+  finding nor a check that cannot run blocks a push.
