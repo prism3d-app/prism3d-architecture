@@ -100,6 +100,7 @@ flowchart TB
 ### Workshop
 
 - [From saved artifact to confirmed dispatch](docs/diagrams/handoff.md)
+- [Filament evidence for nozzle wear](docs/diagrams/wear.md)
 - [Release composition](docs/diagrams/composition.md)
 <!-- END generated views -->
 
