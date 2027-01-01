@@ -104,6 +104,11 @@ The existing `serial-v1` runtime cannot run this workload. A CAD runtime
 contract needs review before enabling extensions. Persistent engine state
 between invocations would need a separate lifetime and cancellation decision.
 
+The [initial CAD runtime profile review](../cad-runtime-admission.md)
+proposes one opt-in Manifold difference profile and one active invocation
+per cooperating origin and browser storage partition. It does not change
+the fixture runtimes or authorize production execution.
+
 ### Projects stores the revision; Slicer owns the plate
 
 Save the editable sources and a separate last good result in
