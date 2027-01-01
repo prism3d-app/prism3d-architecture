@@ -1,7 +1,7 @@
 views 'Today / Slicing' {
   view slicing {
     title 'Plate editing and optional server jobs'
-    description 'The browser edits plates and previews toolpaths. Projects runs the optional server queue. A default installation has no command-line slicer. Missing tools do not disable the Library or trigger an upload.'
+    description 'The browser edits plates and previews toolpaths. Projects runs the optional server queue. A default installation has no command-line slicer. Both shells can store personal browser-engine preferences but supply no production browser engine provider. Missing tools do not disable the Library or trigger an upload.'
     include user, slicer, viewport, projects, jobs, nativeTool
     autoLayout TopBottom
   }
@@ -19,7 +19,7 @@ views 'Today / Engine testing' {
 views 'Target / Slicing' {
   view target {
     title 'Local slicing in Prism3D'
-    description 'Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.'
+    description 'This is the target product path, not the stock Orca test harness. Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.'
     include app, sdk, verifier, delivery, runtime, adapter, output
     autoLayout TopBottom
   }

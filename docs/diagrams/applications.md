@@ -2,7 +2,7 @@
 
 # Today: Workshop and Workspace
 
-These are browser surfaces, not processes. The Workshop bundle can omit Projects. Workspace groups Projects, CAD and Slicer. Production queue visibility and Automations contributions depend on the release profile.
+These are browser surfaces, not processes or a list of published packages. The Workshop bundle can omit Projects. Workspace groups Projects, CAD and Slicer. The Workspace and Printers-only source entry points do not imply standalone packages. Production queue visibility and Automations contributions depend on the release profile.
 
 ```mermaid
 flowchart TB

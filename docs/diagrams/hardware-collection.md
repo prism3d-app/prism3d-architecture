@@ -2,7 +2,7 @@
 
 # Target: Hardware sources and review
 
-Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at third-party grade. A scheduled run rechecks official sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
+This is the intended collection and review workflow. Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at third-party grade. A scheduled run rechecks official sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.
 
 ```mermaid
 flowchart TB

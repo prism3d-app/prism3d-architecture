@@ -2,7 +2,7 @@
 
 # Today: Browser editors and the Library
 
-CAD runs geometry in a browser worker. Projects owns saved files and revisions. The Slicer editor is distinct from optional server jobs. A job service does not mean a verified engine is installed.
+CAD rebuilds design geometry in a browser worker. Projects authorizes access to exact revisions and owns explicit saves; a draft is not a Library revision. Each editor keeps its own recoverable drafts in a remembered browser for the same local profile, not on a shared browser. Recovery does not grant write access. The Slicer editor is distinct from optional server jobs.
 
 ```mermaid
 flowchart LR
@@ -11,13 +11,16 @@ flowchart LR
   n_libraryUI["Projects"]
   n_geometry["CAD session"]
   n_viewport["Shared 3D viewport"]
+  n_browserDrafts["Local browser drafts"]
   n_projects["Projects service"]
   n_cad -->|"Rebuild design"| n_geometry
   n_cad -->|"Render geometry"| n_viewport
   n_slicer -->|"Render plate and preview"| n_viewport
+  n_cad -->|"Unsaved design"| n_browserDrafts
+  n_slicer -->|"Unsaved plate edits"| n_browserDrafts
   n_libraryUI -->|"Library and Discover"| n_projects
-  n_cad -->|"Saved design"| n_projects
-  n_slicer -->|"Open and save"| n_projects
+  n_cad -->|"Open and save design revisions"| n_projects
+  n_slicer -->|"Open revisions and save 3MF"| n_projects
 ```
 
 [All views](../../README.md)

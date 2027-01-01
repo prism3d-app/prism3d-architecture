@@ -14,6 +14,7 @@ Workshop product runs more than one process.
 | --- | --- | --- |
 | [Prism3D](https://github.com/prism3d-app/prism3d) | Browser apps, release host, backend modules, packaging and the public documentation site | Composes the installed features, enforces local permissions and owns the user experience. |
 | [Filament catalog](https://github.com/prism3d-app/prism3d-filament-catalog) | Reviewed materials, colors, properties, provenance, publishing and errata | Publishes a versioned data artifact, not a workshop service or stock database. |
+| [Hardware catalog](https://github.com/prism3d-app/prism3d-hardware-catalog) | Sourced printer and part facts, model IDs and published fit information | Publishes versioned reference data, not engine presets, equipment assignments or readings. |
 | [Slicer](https://github.com/prism3d-app/prism3d-slicer) | Headless platform: [public slicing SDK and Slic3r adapter SDK](diagrams/adapters.md), extension builds and qualification | The application consumes the public SDK, not the adapter SDK. The caller keeps its editable document and controls persistence. |
 | [Extensions](https://github.com/prism3d-app/prism3d-extensions) | Signed package verification, pinning, offline cache and limited worker execution | Host policy grants access. The existing `serial-v1` worker cannot run the target slicing workload. |
 | [Architecture](../README.md) | Cross-repository models, decisions and initiatives | Documents and checks the model. It is not a runtime or build dependency of the products. |
@@ -36,17 +37,38 @@ evaluation library, not a new workshop service or an installed engine.
 | Extensions | [Verified package execution](diagrams/cad-execution.md) | The host supplies the grant. The current `serial-v1` runtime is not a CAD runtime. |
 | Projects and Slicer | [Saved design handoff](diagrams/cad-handoff.md) | Projects authorizes and stores the revision. Slicer maps current outputs to plate objects and owns print settings. |
 
-### Proposed hardware catalog boundaries
+### From a hardware release to plate placement
 
-[ARCH-0004](adr/0004-hardware-catalog.md) proposes a second reference
-catalog. It is not a workshop service. Its
-[repository](https://github.com/prism3d-app/prism3d-hardware-catalog) holds no data yet.
+[ARCH-0004](adr/0004-hardware-catalog.md) separates reference facts from
+presets and live readings. [Today's path](diagrams/hardware-use.md) is
+verified on app `main`; it is not a claim about an installed alpha.
 
-| Target owner | Responsibility | Boundary |
-| --- | --- | --- |
-| Hardware catalog (`prism3d-hardware-catalog`, proposed) | [Printers and the parts that fit them](diagrams/hardware-collection.md), model identities, a graded source for each value, published conflicts and the record of which sites may be read | Publishes a versioned, permissively licensed index. It holds no presets, readings or material list, and refers to Filament catalog type IDs. |
-| Prism3D Slicer | [The chosen setup](diagrams/hardware-use.md), its comparison with readings and the pinned release | Bundles one reviewed release. Printers keeps equipment identity and readings. |
-| Slicer platform | Native presets and their qualification | Finds presets through the catalog's aliases. It never treats a preset as a hardware fact. |
+1. **Publish.** The producer tag
+   [`catalog-2026.12.1`](https://github.com/prism3d-app/prism3d-hardware-catalog/tree/catalog-2026.12.1)
+   corresponds to the [GHCR artifact](https://github.com/orgs/prism3d-app/packages/container/hardware-catalog/1882623184)
+   with `manifest.json` and `catalog.sqlite.gz`.
+2. **Adopt.** The [app generator and pin](https://github.com/prism3d-app/prism3d/blob/eef879fcfc8a90c2ea15663836d2101a6c10b94a/tools/packaging/slicer_hardware_catalog.py)
+   verify the artifact type, digests and release identity during regeneration.
+   Slicer builds bundle the committed JSON with attribution. Unlike the
+   Filament reader, Slicer does not open the published database at runtime
+   or fetch data from GHCR. See the [projection contract](https://github.com/prism3d-app/prism3d/blob/main/apps/slicer/web/src/physical-target/sources.md).
+3. **Use offline.** Slicer offers model choices and only explicitly supported
+   drop-in plates and nozzles for that model. With a published volume it
+   shows the physical bed at scale, checks fit and uses the outline and
+   keep-outs for [Arrange](https://github.com/prism3d-app/prism3d/blob/main/docs/development/slicer-arrange.md).
+   A selected model without geometry has unknown fit; it does not inherit
+   the unassigned editor's Snapmaker U1 reference. Selecting hardware does
+   not move parts or select a preset. See the browser evidence for
+   [selection](https://github.com/prism3d-app/prism3d/blob/eef879fcfc8a90c2ea15663836d2101a6c10b94a/e2e/apps/slicer/hardware-setup.browser.ts)
+   and [bed display](https://github.com/prism3d-app/prism3d/blob/eef879fcfc8a90c2ea15663836d2101a6c10b94a/e2e/apps/slicer/physical-plate.browser.ts),
+   plus the [Arrange checks](https://github.com/prism3d-app/prism3d/blob/eef879fcfc8a90c2ea15663836d2101a6c10b94a/e2e/apps/slicer/arrange.browser.ts).
+
+[Collection and review](diagrams/hardware-collection.md) shows the wider
+target workflow. Machines, not the catalog, owns equipment identity and
+readings. [Comparing a selected setup with those readings](diagrams/hardware-comparison.md)
+remains Target. The Slicer platform owns native presets and
+[qualification](diagrams/qualification.md); a catalog entry proves neither
+engine support nor the authority to print.
 
 ### Where the slicing experiment runs
 
@@ -66,16 +88,21 @@ an engine in Workspace or Workshop.
 ## Products are not processes
 
 The [release entry points](https://github.com/prism3d-app/prism3d/blob/main/host/web/releases.ts)
-select browser apps. The [release matrix](https://github.com/prism3d-app/prism3d/blob/main/deploy/alpha/README.md)
-determines what is actually distributed. A buildable entry point does not
-guarantee a published standalone package.
+select browser apps. [APP-0032](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0032-product-releases.md)
+separates repository tags from product publication. The app's
+[alpha instructions](https://github.com/prism3d-app/prism3d/blob/main/deploy/alpha/README.md)
+explain how to read `release.json`. For example,
+[`v2026.12.0-alpha.2`](https://github.com/prism3d-app/prism3d/releases/tag/v2026.12.0-alpha.2)
+published Workshop and standalone Filament, not standalone Workspace or
+Printers. That Workshop used a bundled Projects image and predates the
+hardware projection and physical bed changes.
 
 | Surface | Included responsibility | What is not implied |
 | --- | --- | --- |
 | Workshop | Printers, Filament and, when enabled, Workspace. The workflow profile adds Production. | No automatic federation with standalone installations. Queue access does not authorize a print. |
 | Printers | Fleet, status, controls, cameras and history. | The Printers-only shell is not evidence of a standalone release. |
 | Filament | Spools, places, drying and the bundled catalog. [Standalone Filament](diagrams/standalone.md) has its own Host. | No printer service is required for inventory. No Machines subscribers when that owner is absent. |
-| Workspace | Projects, CAD and the Slicer editor. | No fleet, stock, server slicer executable or production engine is required to edit a file. |
+| Workspace | Projects, CAD and the Slicer editor in Workshop when enabled, or the Workspace source build. | A bundled image or source build is not a standalone package. Editing does not need a fleet, stock or a slicer executable. |
 
 The [release shell](diagrams/shell.md) admits the session and loads published
 elements through manifests. Settings presents contributions from installed
@@ -88,10 +115,13 @@ That does not mean installed packages start its rule worker.
 ## Follow a request
 
 1. **Access.** A human signs in to a private installation. The [Host](diagrams/identity.md)
-   owns local profiles, sessions and grants. An optional provider proves
-   identity, not membership, printer authority or the right to publish as a
-   creator. [Hosted approvals](https://github.com/prism3d-app/prism3d/blob/main/docs/development/hosted-sign-in-operator.md)
-   require separate configuration; they are not a public relay into the workshop.
+   owns local profiles, sessions and grants. Passkeys work without an
+   external provider. [Direct providers](https://github.com/prism3d-app/prism3d/blob/main/deploy/alpha/sign-in-providers.md)
+   are optional, and [hosted approvals](https://github.com/prism3d-app/prism3d/blob/main/docs/development/hosted-sign-in-operator.md)
+   are off by default and require a separately configured broker, not a
+   public relay into the workshop. Provider proof is not membership, printer
+   authority or consent to publish as a creator
+   ([APP-0035](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0035-workshop-and-creator-identities.md)).
 2. **Open a file.** In the bundle, [Caddy](https://github.com/prism3d-app/prism3d/blob/main/deploy/charts/prism3d/Caddyfile)
    checks the session with Host before forwarding a Projects API request.
    It passes trusted profile information, not the browser cookie.
@@ -100,17 +130,28 @@ That does not mean installed packages start its rule worker.
    and physical objects, not Library membership or retention policy.
 3. **Edit.** [CAD and Slicer](diagrams/editors.md) use a
    [shared viewport](https://github.com/prism3d-app/prism3d/blob/main/docs/development/shared-viewport.md),
-   not each other's internals. CAD rebuilds geometry in a session worker.
-   Projects stores revisions. Discover can query search providers, but a
-   listing or connected account does not itself grant import rights.
+   not each other's internals. CAD rebuilds in a browser worker and
+   [saves editable sources with a separate result](https://github.com/prism3d-app/prism3d/blob/main/docs/development/cad-design-v1.md).
+   Slicer reads current saved CAD bodies, not feature history, and explicitly
+   [saves edited 3MF](https://github.com/prism3d-app/prism3d/blob/main/apps/slicer/help/open-model.md#save-edits-to-library)
+   without replacing the source. On a remembered browser each editor can
+   recover its own drafts for the same profile; neither syncs drafts as
+   revisions. Slicer [recovery](https://github.com/prism3d-app/prism3d/blob/main/apps/slicer/help/open-model.md#recover-unsaved-changes)
+   expires 24 hours after the last edit, rechecks access to exact Library
+   inputs and does not apply a draft over a newer base. An editing lock
+   can still make a revision read-only. Discover listings and connected
+   accounts do not themselves grant import rights.
 4. **Slice.** [Today's editor](diagrams/slicing.md) is separate from the
    [U1 test harness](diagrams/experiment.md). The [server job module](https://github.com/prism3d-app/prism3d/blob/main/docs/development/slicer-jobs.md)
    runs inside Projects when configured. It requires an explicit request
    and a verified native tool, not included in the default package. The
-   [target browser path](diagrams/target.md) is separate: personal availability
-   in Settings narrows approved choices; [first use](diagrams/activation.md)
-   loads one eligible build. Package delivery is undecided. Neither path
-   silently falls back to the other.
+   [browser-engine preference](https://github.com/prism3d-app/prism3d/blob/main/docs/development/slicer-availability.md)
+   can be stored today, but neither shell supplies a production browser
+   provider. In the [target browser path](diagrams/target.md), preferences
+   narrow approved choices and [first use](diagrams/activation.md) loads
+   one eligible build. Package delivery is undecided. Browser failure
+   does not authorize a server upload
+   ([APP-0034](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0034-slicing.md)).
 5. **Monitor equipment.** [Machines](diagrams/equipment.md) owns one session
    per physical printer, including prints begun outside Prism3D. Protocol
    adapters include Moonraker, PrusaLink and Bambu. An observed print is not
@@ -160,7 +201,8 @@ and a final authority check in Machines. The
 [dispatch contract](https://github.com/prism3d-app/prism3d/blob/main/docs/development/protected-dispatch-v1.md)
 does not turn the current read-only queue into a start command.
 
-Reviewed against [Prism3D `5260a56`](https://github.com/prism3d-app/prism3d/tree/5260a564c7536f1b49732bd1659de0bc4b3fe6cd).
+Hardware and editor paths reviewed against
+[Prism3D `eef879fcf`](https://github.com/prism3d-app/prism3d/tree/eef879fcfc8a90c2ea15663836d2101a6c10b94a).
 When wiring changes, check the release entry points and packaging before
 moving a view from Target to Today. Track scope in the
 [organization Project](https://github.com/orgs/prism3d-app/projects/1),

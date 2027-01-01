@@ -52,6 +52,10 @@ flowchart TB
 - [Reference data versus inventory](docs/diagrams/catalog.md)
 - [Look up a color in one workshop](docs/diagrams/lookup.md)
 
+### Hardware catalog
+
+- [From published hardware data to the Slicer editor](docs/diagrams/hardware-use.md)
+
 ### Slicing
 
 - [Plate editing and optional server jobs](docs/diagrams/slicing.md)
@@ -85,7 +89,7 @@ flowchart TB
 ### Hardware catalog
 
 - [Hardware sources and review](docs/diagrams/hardware-collection.md)
-- [From hardware release to a chosen setup](docs/diagrams/hardware-use.md)
+- [Compare chosen hardware with equipment readings](docs/diagrams/hardware-comparison.md)
 
 ### Slicing
 
