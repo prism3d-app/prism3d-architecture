@@ -42,9 +42,9 @@ views 'Target / Slicing' {
 
 views 'Target / Engine development' {
   view adapters {
-    title 'Public slicing SDK and Slic3r adapter SDK'
-    description 'These arrows show development contracts, not load order. Applications use the public SDK. Engine authors compile the Slic3r lifecycle and distribution-specific bindings with one pinned upstream at a time. Unrelated engines implement the plate protocol directly.'
-    include app, consumer, sdk, plateProtocol, familySdk, familyExtension, independent, inputs, browser
+    title 'One plate protocol for browser and native adapters'
+    description 'These arrows show development contracts, not load order. Browser callers use the public SDK. Engine authors compile Slic3r bindings with one pinned upstream or implement the protocol directly. The optional server adapter follows the same plate semantics with a verified native tool, not a browser package. Worker messages and HTTP jobs can differ. Each build must prove its own capabilities.'
+    include app, consumer, sdk, plateProtocol, jobs, familySdk, familyExtension, independent, inputs, browser
     exclude inputs -> browser
     autoLayout TopBottom
   }

@@ -41,6 +41,7 @@ model {
   independent = library 'Non-Slic3r engine'
   consumer -> sdk 'One prepared plate'
   sdk -> plateProtocol 'Speaks'
+  jobs -> plateProtocol 'Native adapter conforms'
   familySdk -> familyExtension 'Defaults and hooks'
   familyExtension -> plateProtocol 'Implements'
   independent -> plateProtocol 'Implements directly'

@@ -81,7 +81,7 @@ flowchart TB
 
 ### Engine development
 
-- [Public slicing SDK and Slic3r adapter SDK](docs/diagrams/adapters.md)
+- [One plate protocol for browser and native adapters](docs/diagrams/adapters.md)
 - [Independent printer fixtures](docs/diagrams/beta.md)
 - [Engine family tree](docs/diagrams/expansion.md)
 - [Qualification for one build and target](docs/diagrams/qualification.md)
