@@ -30,10 +30,10 @@ views 'Target / CAD' {
 
   dynamic view cad-execution {
     title 'Run an approved geometry extension'
-    description 'Proposed browser path. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.'
+    description 'Proposed browser path. An exact provider and operation select one reviewed profile, not a grant for compatible alternatives. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.'
     variant sequence
-    geometry -> app 'Request capability and build'
-    app -> app 'Check grant and qualification'
+    geometry -> app 'Request exact provider and operation'
+    app -> app 'Check profile, grant and qualification'
     app -> app 'Reserve job and bytes'
     app -> verifier 'Verify exact package pin'
     app <- verifier 'Verified assets'

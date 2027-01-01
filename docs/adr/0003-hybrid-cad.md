@@ -109,6 +109,11 @@ proposes one opt-in Manifold difference profile and one active invocation
 per cooperating origin and browser storage partition. It does not change
 the fixture runtimes or authorize production execution.
 
+The [mesh profiles proposal](../cad-mesh-profiles.md) adds separately
+reviewed provider-operation pairs to that boundary for test evidence.
+It keeps placed design-mm operands, an explicit provider choice and
+the same one-job admission policy.
+
 The [organizer expansion proposal](../cad-organizer-expansion.md) reuses
 that admission policy for a separate, non-geometry job. Discovery stays
 inert, and a validated recipe needs its own downstream admission before
