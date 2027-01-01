@@ -51,6 +51,12 @@ source the catalog reads. They stay apart because the Open Filament Database
 sets some of its traits [from names](https://github.com/SimplyPrint/open-filament-database/blob/53ba4a2e28a7211aad06c5b0f8e45ffb9d3e4709/ofd/scripts/apply_fiber_traits.py)
 and does not say which.
 
+None of these is a measurement. The catalog has no measured abrasiveness for
+any filament, and a source's answer is a label too. The rule's answers are
+informed guesses, and are published as such. A measured value, such as the
+nozzle material lost per kilogram printed under stated conditions, would be a
+basis of its own and would need a change to this record.
+
 ### What counts as a source's answer
 
 - A variant that turns off a trait its filament has is not a negative.
