@@ -109,6 +109,11 @@ proposes one opt-in Manifold difference profile and one active invocation
 per cooperating origin and browser storage partition. It does not change
 the fixture runtimes or authorize production execution.
 
+The [organizer expansion proposal](../cad-organizer-expansion.md) reuses
+that admission policy for a separate, non-geometry job. Discovery stays
+inert, and a validated recipe needs its own downstream admission before
+any geometry evaluation.
+
 ### Projects stores the revision; Slicer owns the plate
 
 Save the editable sources and a separate last good result in

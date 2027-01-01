@@ -77,6 +77,7 @@ flowchart TB
 
 - [Evaluate independently editable bodies](docs/diagrams/cad-evaluation.md)
 - [Run an approved geometry extension](docs/diagrams/cad-execution.md)
+- [Expand the organizer without running geometry](docs/diagrams/cad-organizer-expansion.md)
 - [From editable sources to printable parts](docs/diagrams/cad-handoff.md)
 
 ### Engine development

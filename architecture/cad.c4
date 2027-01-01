@@ -7,6 +7,7 @@ model {
   }
   evaluation = artifact 'Geometry and provenance'
   cadRuntime = worker 'Isolated CAD worker'
+  organizerRuntime = worker 'Disposable organizer worker'
 
   // Capability contracts, not a list of installed engines or the order of execution.
   geometry -> cadSdk 'Selected inputs and recipe'
@@ -47,6 +48,29 @@ views 'Target / CAD' {
     geometry -> geometry 'Adopt into charged history or discard'
     geometry -> app 'Report handoff or disposal'
     app -> app 'Settle remaining job charges'
+  }
+
+  dynamic view cad-organizer-expansion {
+    title 'Expand the organizer without running geometry'
+    description 'Proposed organizer-only profile. Discovery stays inert. One expansion uses the same admission slot as geometry. The SDK validates numeric steps or field errors. Geometry evaluation and publication still need separate authorization.'
+    variant sequence
+    geometry -> cadSdk 'Discover declaration as data'
+    geometry <- cadSdk 'Controls and dependencies'
+    geometry -> app 'Request expansion for exact pin'
+    app -> app 'Check grant and qualification'
+    app -> app 'Reserve shared CAD slot and bytes'
+    app -> verifier 'Verify declaration and executable'
+    app <- verifier 'Verified pin and bytes'
+    app -> cadSdk 'Preview with values and selected provider description'
+    cadSdk -> app 'Call trusted executor'
+    app -> organizerRuntime 'Run with scalars and fresh job identity'
+    app <- organizerRuntime 'Typed step or field error'
+    app -> organizerRuntime 'Dispose invocation worker'
+    cadSdk <- app 'Bounded reply with matching identity'
+    app <- cadSdk 'Validated recipe or field error'
+    app -> app 'Recheck authority and revision'
+    app -> app 'Settle remaining job charges'
+    geometry <- app 'Current candidate or refusal'
   }
 
   dynamic view cad-handoff {
