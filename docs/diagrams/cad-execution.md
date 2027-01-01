@@ -2,7 +2,7 @@
 
 # Target: Run an approved geometry extension
 
-Proposed browser path. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.
+Proposed browser path. An exact provider and operation select one reviewed profile, not a grant for compatible alternatives. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.
 
 ```mermaid
 sequenceDiagram
@@ -12,8 +12,8 @@ sequenceDiagram
   participant n_verifier as Verifier
   participant n_cadSdk as Prism CAD SDK
   participant n_cadRuntime as Isolated CAD worker
-  n_geometry->>n_app: Request capability and build
-  n_app->>n_app: Check grant and qualification
+  n_geometry->>n_app: Request exact provider and operation
+  n_app->>n_app: Check profile, grant and qualification
   n_app->>n_app: Reserve job and bytes
   n_app->>n_verifier: Verify exact package pin
   n_verifier-->>n_app: Verified assets
