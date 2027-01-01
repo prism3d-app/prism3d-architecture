@@ -29,7 +29,7 @@ judgment as a source's statement?
 
 ## Considered Options
 
-- Sourced answers, plus a labeled rule for filaments we expect not to be abrasive
+- Sourced answers, plus a labeled rule for filaments no source settles
 - Sourced answers only
 - Infer both answers from names and types
 
@@ -42,6 +42,7 @@ answer for each exact color, with its basis:
 | --- | --- | --- |
 | Abrasive | `maker` or `database` | A source says so. |
 | Not abrasive | `maker` or `database` | A source says so explicitly. |
+| Expected abrasive | `rule` | Our reviewed rule finds a hard filler in it. |
 | Expected not abrasive | `rule` | Our reviewed rule expects no significant nozzle wear. |
 | Unknown | none | No evidence, sources that disagree, or a doubtful group. |
 
@@ -62,23 +63,31 @@ and does not say which.
 
 ### What the rule may say
 
-The rule only ever answers "expected not abrasive". It applies when the
-catalog has identified the base plastic and nothing holds it back. These do:
+**Expected abrasive:** the filament is filled with wood, carbon fiber, glass
+or stone. Its type in the catalog says so, such as PLA-CF, or a trait does,
+such as `contains_wood`. One that only looks like wood or marble, or has the
+word in a color's name, is not filled, and stays unknown.
+
+**Expected not abrasive:** the catalog has identified the base plastic and
+nothing holds the rule back. These do:
 
 - a sign of a filler in the filament's type, traits, name or color name:
-  fiber, glow, metal, stone, ceramic, glitter, wood or a conductive additive;
+  glow, metal, ceramic, glitter, a conductive additive, or any sign of the
+  fillers above;
 - an additive the catalog does not recognize;
 - matte filament and nylon, until their makers' sheets are reviewed. Matte
   finishes often come from mineral fillers, and Polymaker says its CoPA,
   a nylon whose name gives no filler, wears brass nozzles;
 - a source that says abrasive, or sources that disagree.
 
-A name can hold the rule back. It never makes a filament abrasive, and the
-lack of a filler in the data is why the answer is "expected", not verified.
+A word in a name can hold the rule back, but never decides an answer by
+itself. That no filler is listed is not proof that there is none, which is
+why the answer is "expected", not verified.
 The rule has an ID and a version. Changing what it covers is a reviewed
 change in the catalog.
 
-On the same data, the rule answers 72% of colors and leaves 22% unknown.
+On the same data, the rule expects 72% of colors not to be abrasive and
+another 1% to be, and leaves 21% unknown.
 
 ### Who does what
 
@@ -86,8 +95,8 @@ On the same data, the rule answers 72% of colors and leaves 22% unknown.
   the source or the rule's ID and version. Display traits do not change.
 - **Filament:** reads the fact. It keeps the answer and its basis with a
   print's material, next to the catalog revision. It adds no rule of its own.
-- **Machines:** counts abrasive hours only for "abrasive". Every other answer
-  adds none, and ordinary print hours always count. No abrasive hours means
+- **Machines:** counts abrasive hours for "abrasive" and "expected abrasive".
+  Every other answer adds none, and ordinary print hours always count. No abrasive hours means
   none were credited, not that the nozzle met nothing abrasive.
 
 How Machines reads the fact for a past print is not decided here. That review
@@ -110,11 +119,11 @@ Existing builds keep their pin.
 
 ### Confirmation
 
-- Catalog tests cover a sourced positive, a sourced negative, a rule answer,
+- Catalog tests cover a sourced positive, a sourced negative, both rule answers,
   each thing that holds the rule back, no evidence, sources that disagree,
   and a variant that only turns off a trait.
-- Review rejects a rule answer shown as a source's, an "abrasive" that comes
-  from the rule, and a second classification outside the catalog.
+- Review rejects a rule answer shown as a source's, an answer from a word in
+  a name alone, and a second classification outside the catalog.
 - A sheet that contradicts the rule changes that filament's answer, and is a
   reason to review the rule for filaments like it.
 
