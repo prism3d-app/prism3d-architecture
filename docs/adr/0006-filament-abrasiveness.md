@@ -43,7 +43,7 @@ answer for each exact color, with its basis:
 | Abrasive | `maker` or `database` | A source says so. |
 | Not abrasive | `maker` or `database` | A source says so explicitly. |
 | Expected abrasive | `rule` | Our reviewed rule finds a hard filler in it. |
-| Expected not abrasive | `rule` | Our reviewed rule expects no significant nozzle wear. |
+| Expected not abrasive | `rule` | Our reviewed rule expects the material not to be abrasive. Ordinary wear still happens. |
 | Unknown | none | No evidence, sources that disagree, or a doubtful group. |
 
 `maker` is the maker's own data sheet or product page. `database` is an open
@@ -83,6 +83,7 @@ nothing holds the rule back. These do:
 A word in a name can hold the rule back, but never decides an answer by
 itself. That no filler is listed is not proof that there is none, which is
 why the answer is "expected", not verified.
+
 The rule has an ID and a version. Changing what it covers is a reviewed
 change in the catalog.
 
@@ -96,8 +97,9 @@ another 1% to be, and leaves 21% unknown.
 - **Filament:** reads the fact. It keeps the answer and its basis with a
   print's material, next to the catalog revision. It adds no rule of its own.
 - **Machines:** counts abrasive hours for "abrasive" and "expected abrasive".
-  Every other answer adds none, and ordinary print hours always count. No abrasive hours means
-  none were credited, not that the nozzle met nothing abrasive.
+  Every other answer adds none, and ordinary print hours always count. No
+  abrasive hours means none were credited, not that the nozzle met nothing
+  abrasive.
 
 How Machines reads the fact for a past print is not decided here. That review
 continues in [#35](https://github.com/prism3d-app/prism3d-architecture/issues/35).
@@ -111,7 +113,8 @@ Existing builds keep their pin.
 
 ### Consequences
 
-- Good, because most prints get an answer, and its basis stays visible.
+- Good, because most catalog colors get an answer, and its basis stays visible.
+  Prints get fewer: one with no identified material stays unknown.
 - Good, because wear needs no material list outside the catalog.
 - Bad, because a filler nobody declared makes the rule wrong, and wear is
   then undercounted.
