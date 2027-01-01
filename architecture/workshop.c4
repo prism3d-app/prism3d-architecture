@@ -157,6 +157,19 @@ views 'Target / Workshop' {
     machines -> printer 'Dispatch'
   }
 
+  dynamic view wear {
+    title 'Filament evidence for nozzle wear'
+    description 'Successful path for a recorded print. Filament keeps the catalog answer with the usage it attributes, so a later catalog or spool change does not alter it. The read covers one recorded machine and job, never the current holder. It returns no stock or tag data and gives no printer control. Unknown evidence, no Filament module and an unavailable owner stay distinct, and none of them shows that filament is not abrasive.'
+    variant sequence
+    host -> machines 'Bind read-only access'
+    machines -> filament 'Report usage'
+    filament -> filament 'Keep answer and basis'
+    machines -> filament 'Read one recorded job'
+    filament -> filament 'Check binding'
+    machines <- filament 'Evidence per usage fact'
+    machines -> machines 'Account for wear'
+  }
+
   view composition {
     title 'Release composition'
     description 'The target is one application process per release, not one server per module. Observations and the Automations worker are not active in the current packages. Supervisor packaging is a target distinct from connecting Home Assistant as a device provider.'

@@ -201,6 +201,10 @@ and a final authority check in Machines. The
 [dispatch contract](https://github.com/prism3d-app/prism3d/blob/main/docs/development/protected-dispatch-v1.md)
 does not turn the current read-only queue into a start command.
 
+The [target wear sequence](diagrams/wear.md) lets Machines read the material
+evidence Filament kept for one recorded job. Today those facts flow only from
+Machines to Filament ([ARCH-0006](adr/0006-filament-abrasiveness.md)).
+
 Hardware and editor paths reviewed against
 [Prism3D `eef879fcf`](https://github.com/prism3d-app/prism3d/tree/eef879fcfc8a90c2ea15663836d2101a6c10b94a).
 When wiring changes, check the release entry points and packaging before

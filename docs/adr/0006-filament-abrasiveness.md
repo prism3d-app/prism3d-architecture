@@ -107,8 +107,33 @@ another 1% to be, and leaves 20% unknown.
   abrasive hours means none were credited, not that the nozzle met nothing
   abrasive.
 
-How Machines reads the fact for a past print is not decided here. That review
-continues in [#35](https://github.com/prism3d-app/prism3d-architecture/issues/35).
+### How Machines reads it for a past print
+
+Machines asks Filament about one recorded job. The
+[target sequence](../diagrams/wear.md) shows the successful path.
+
+- **Access:** the Host gives the installed Machines module a read-only grant
+  inside the process, bound to the same workshop. It carries no user session.
+  A wrong binding is refused before any lookup.
+- **Request:** the exact recorded machine and job. Filament never looks at the
+  spool now in the holder, and a retry cannot move to another print.
+- **Answer:** one entry for each usage fact in the job, with the usage's
+  identity, Filament's attribution revision, and the kept answer, basis and
+  catalog revision. There is no single answer for the whole job, since its
+  facts can belong to different toolheads. The read returns no spool IDs, tag
+  values or stock, and cannot control a printer.
+- **Kept evidence:** a newer catalog or a spool swap does not change the answer
+  for a past print. Correcting the attribution can, under a new revision.
+- **No evidence:** no Filament module, an owner that is unavailable or cannot be
+  verified, and a successful read with an unknown answer are three separate
+  results. None of them says the filament is not abrasive.
+- **Accounting:** Machines does not classify materials. It owns wear hours,
+  retries and late or corrected evidence, and holds no write transaction open
+  during the read.
+
+Machines does not read Filament's tables or classify printer labels, because
+neither follows Filament's attribution. A durable feed from Filament to
+Machines waits for a consumer that needs one.
 
 ### Rollout
 
@@ -133,6 +158,9 @@ Existing builds keep their pin.
   and a variant that only turns off a trait.
 - Review rejects a rule answer shown as a source's, an answer from a word in
   a name alone, and a second classification outside the catalog.
+- Application tests cover each answer, mixed answers within one job, a spool
+  swap, a newer catalog, a corrected attribution, a wrong binding, and each
+  of the three results without evidence.
 - A sheet that contradicts the rule changes that filament's answer, and is a
   reason to review the rule for filaments like it.
 
@@ -159,8 +187,11 @@ abrasive because of a word in its name.
 [Prism3D work #2104](https://github.com/prism3d-app/prism3d/issues/2104) ·
 [APP-0018](https://github.com/prism3d-app/prism3d/blob/main/docs/adr/0018-published-filament-catalog.md)
 
-The catalog, Filament and the application keep the relationships in
-[Publication and image build](../diagrams/publication.md), so no view changes.
+Publishing keeps the relationships in
+[Publication and image build](../diagrams/publication.md). The read from
+Machines is a target, shown in
+[Filament evidence for nozzle wear](../diagrams/wear.md). The
+[current owners](../diagrams/owners.md) view does not show it until it ships.
 
 ## Amendments
 
