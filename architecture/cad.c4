@@ -29,18 +29,24 @@ views 'Target / CAD' {
 
   dynamic view cad-execution {
     title 'Run an approved geometry extension'
-    description 'One successful browser invocation. Prism3D grants access, checks qualification and uses the shared verifier. The isolated worker owns no design state. Cancellation or withdrawal discards the reply without substituting an engine.'
+    description 'Proposed browser path. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.'
     variant sequence
     geometry -> app 'Request capability and build'
     app -> app 'Check grant and qualification'
+    app -> app 'Reserve job and bytes'
     app -> verifier 'Verify exact package pin'
     app <- verifier 'Verified assets'
     geometry <- app 'Authorized runner'
     geometry -> cadSdk 'Bounded inputs and recipe'
     cadSdk -> cadRuntime 'Run through granted runner'
     cadSdk <- cadRuntime 'Result and diagnostics'
+    cadSdk -> cadRuntime 'Dispose invocation worker'
     geometry <- cadSdk 'Validated result and provenance'
-    geometry -> geometry 'Check access, state and recipe'
+    geometry -> app 'Recheck grant, revision and recipe'
+    geometry <- app 'Accept current result only'
+    geometry -> geometry 'Adopt into charged history or discard'
+    geometry -> app 'Report handoff or disposal'
+    app -> app 'Settle remaining job charges'
   }
 
   dynamic view cad-handoff {
