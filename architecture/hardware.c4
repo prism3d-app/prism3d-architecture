@@ -9,7 +9,8 @@ model {
   hardwareConflicts = artifact 'Published conflicts'
   hardwareRelease = artifact 'GHCR hardware artifact'
   hardwarePin = artifact 'Reviewed hardware pin'
-  hardwareBundle = artifact 'Bundled hardware catalog'
+  hardwareRegenerate = process 'Projection regeneration'
+  hardwareBundle = artifact 'Bundled JSON projection'
 
   // Candidates and evidence, never engine presets or assets.
   profiles -> hardwareCollect 'Comparisons and gaps'
@@ -23,25 +24,36 @@ model {
   hardwareReview -> hardwareConflicts 'Held-back values'
 
   hardwareReference -> hardwareRelease 'Versioned OCI artifact'
-  hardwareRelease -> imageBuild 'Database and manifest'
-  hardwarePin -> imageBuild 'Tag and digest'
-  imageBuild -> hardwareBundle 'Checked data and credits'
-  hardwareBundle -> slicer 'Printers and their parts'
-  machines -> slicer 'Observed setup'
+  hardwareRelease -> hardwareRegenerate 'Database and manifest'
+  hardwarePin -> hardwareRegenerate 'Tag and digest'
+  hardwareRegenerate -> hardwareBundle 'Checked data and credits'
+  hardwareBundle -> slicer 'Offline setup and geometry'
+
+  // Target comparison does not write back to reference data.
+  machines -> slicer 'Observed setup for comparison'
+}
+
+views 'Today / Hardware catalog' {
+  view hardware-use {
+    title 'From published hardware data to the Slicer editor'
+    description 'The catalog publishes a versioned OCI artifact to GHCR. App maintainers regenerate and review a JSON projection from a pinned release; Slicer builds bundle the committed JSON. The editor uses it offline for printer, plate and nozzle selection, scaled bed display, fit warnings and Arrange where geometry is known. Choosing hardware does not move parts, check a connected printer or qualify an engine. This path is verified on source main, not claimed for every published app package.'
+    include hardwareReference, hardwareRelease, hardwarePin, hardwareRegenerate, hardwareBundle, slicer
+    autoLayout TopBottom
+  }
 }
 
 views 'Target / Hardware catalog' {
   view hardware-collection {
     title 'Hardware sources and review'
-    description 'Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at third-party grade. A scheduled run rechecks official sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
+    description 'This is the intended collection and review workflow. Collection reads documents that makers publish, where robots.txt and reviewed terms allow it. Contributors add what it cannot reach, and a reseller that allows reading may seed a value once at third-party grade. A scheduled run rechecks official sources. Every value carries a graded source. Pinned slicer profiles only compare and find gaps. A disagreement is published as a conflict, not merged. Material guidance refers to Filament catalog type IDs. No preset, texture or bed model is copied.'
     include profiles, makers, resellers, hardwareAccess, contributors, oci, hardwareCollect, hardwareReview, hardwareReference, hardwareConflicts
     autoLayout TopBottom
   }
 
-  view hardware-use {
-    title 'From hardware release to a chosen setup'
-    description 'A release is published to GHCR as a versioned OCI artifact. The application build selects a reviewed tag and digest and bundles it. The installation reads it as it reads the Filament catalog. Slicer offers printers and the parts that fit them offline in both shells, and chooses which source grades to accept. A reading from Machines is compared with the selection, never written into it. Engine presets and their qualification are separate.'
-    include hardwareReference, hardwareRelease, hardwarePin, imageBuild, hardwareBundle, slicer, machines
+  view hardware-comparison {
+    title 'Compare chosen hardware with equipment readings'
+    description 'Machines owns equipment identity and readings. A reading can be compared with the chosen setup without changing the selection or the catalog. Offline selection does not need a reading. A match does not grant print authority or establish engine qualification.'
+    include hardwareBundle, slicer, machines
     autoLayout TopBottom
   }
 }

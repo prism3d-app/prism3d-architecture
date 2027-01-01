@@ -2,7 +2,7 @@
 
 # Today: Identity and local authority
 
-The Host verifies a session and applies local grants. Local passkeys need no external provider. Direct sign-in and a separately configured hosted approval broker are optional alternatives. The broker is not a proxy for workshop traffic.
+The Host owns profiles, sessions and local grants. Local passkeys need no external provider. Direct providers are optional; hosted approvals are off by default and require a separately configured broker for Workshop. The broker does not proxy workshop traffic. An external proof does not grant membership, printer authority or a public creator identity.
 
 ```mermaid
 flowchart TB

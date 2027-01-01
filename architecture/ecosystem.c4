@@ -58,12 +58,15 @@ model {
   slicer = application 'Slicer editor'
   geometry = worker 'CAD session'
   viewport = library 'Shared 3D viewport'
+  browserDrafts = store 'Local browser drafts'
   cad -> geometry 'Rebuild design'
   cad -> viewport 'Render geometry'
   slicer -> viewport 'Render plate and preview'
-  cad -> projects 'Saved design'
+  cad -> browserDrafts 'Unsaved design'
+  slicer -> browserDrafts 'Unsaved plate edits'
+  cad -> projects 'Open and save design revisions'
   libraryUI -> projects 'Library and Discover'
-  slicer -> projects 'Open and save'
+  slicer -> projects 'Open revisions and save 3MF'
   slicer -> jobs 'Explicit server choice'
 
   // Optional integrations are scoped to the owner using them.
@@ -89,7 +92,7 @@ views {
 views 'Today / Applications' {
   view applications {
     title 'Workshop and Workspace'
-    description 'These are browser surfaces, not processes. The Workshop bundle can omit Projects. Workspace groups Projects, CAD and Slicer. Production queue visibility and Automations contributions depend on the release profile.'
+    description 'These are browser surfaces, not processes or a list of published packages. The Workshop bundle can omit Projects. Workspace groups Projects, CAD and Slicer. The Workspace and Printers-only source entry points do not imply standalone packages. Production queue visibility and Automations contributions depend on the release profile.'
     include workshop, printersUI, filamentUI, workspace, libraryUI, cad, slicer
     autoLayout TopBottom
   }
@@ -103,8 +106,8 @@ views 'Today / Applications' {
 
   view editors {
     title 'Browser editors and the Library'
-    description 'CAD runs geometry in a browser worker. Projects owns saved files and revisions. The Slicer editor is distinct from optional server jobs. A job service does not mean a verified engine is installed.'
-    include libraryUI, cad, slicer, geometry, viewport, projects
+    description 'CAD rebuilds design geometry in a browser worker. Projects authorizes access to exact revisions and owns explicit saves; a draft is not a Library revision. Each editor keeps its own recoverable drafts in a remembered browser for the same local profile, not on a shared browser. Recovery does not grant write access. The Slicer editor is distinct from optional server jobs.'
+    include libraryUI, cad, slicer, geometry, viewport, browserDrafts, projects
     autoLayout LeftRight
   }
 }

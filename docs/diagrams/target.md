@@ -2,7 +2,7 @@
 
 # Target: Local slicing in Prism3D
 
-Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.
+This is the target product path, not the stock Orca test harness. Prism3D owns selection and permissions. Extensions verifies the package. The public SDK runs one plate with the selected build. No separate Slic3r runtime or Store dependency is required by the SDK. Package delivery remains open.
 
 ```mermaid
 flowchart TB
