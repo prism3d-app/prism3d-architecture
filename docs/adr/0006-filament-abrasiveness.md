@@ -69,17 +69,17 @@ basis of its own and would need a change to this record.
 
 ### What the rule may say
 
-**Expected abrasive:** the filament is filled with wood, carbon fiber, glass
-or stone. Its type in the catalog says so, such as PLA-CF, or a trait does,
-such as `contains_wood`. One that only looks like wood or marble, or has the
-word in a color's name, is not filled, and stays unknown.
+**Expected abrasive:** the filament is filled with wood, carbon fiber, glass,
+stone, metal or glow powder. Its type in the catalog says so, such as PLA-CF,
+or a trait does, such as `contains_wood` or `glow`. One that only looks like
+wood, marble or metal, or has the word in a color's name, is not filled, and
+stays unknown.
 
 **Expected not abrasive:** the catalog has identified the base plastic and
 nothing holds the rule back. These do:
 
 - a sign of a filler in the filament's type, traits, name or color name:
-  glow, metal, ceramic, glitter, a conductive additive, or any sign of the
-  fillers above;
+  ceramic, glitter, a conductive additive, or any sign of the fillers above;
 - an additive the catalog does not recognize;
 - matte filament and nylon, until their makers' sheets are reviewed. Matte
   finishes often come from mineral fillers, and Polymaker says its CoPA,
@@ -94,7 +94,7 @@ The rule has an ID and a version. Changing what it covers is a reviewed
 change in the catalog.
 
 On the same data, the rule expects 72% of colors not to be abrasive and
-another 1% to be, and leaves 21% unknown.
+another 1% to be, and leaves 20% unknown.
 
 ### Who does what
 
