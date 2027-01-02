@@ -1,0 +1,39 @@
+model {
+  profileReview = review 'Print profile review'
+  profileRelease = artifact 'Versioned print profiles'
+  profileBundle = artifact 'Bundled defaults'
+  profileLibrary = store 'Library profile revisions'
+  preparation = artifact 'Design preparation'
+  designRelease = artifact 'Exact design release'
+  discoverProfiles = module 'Discover contributions'
+
+  profiles -> profileReview 'Native presets and terms'
+  hardwareRelease -> profileReview 'Hardware IDs'
+  oci -> profileReview 'Material type IDs'
+  profileReview -> profileRelease 'Cleared data and credits'
+  profileRelease -> profileBundle 'Reviewed digest'
+  profileBundle -> slicer 'Offline defaults'
+  slicer -> profileLibrary 'Save a private copy'
+  profileLibrary -> preparation 'Pinned profiles and edits'
+  designRelease -> preparation 'Revision and part IDs'
+  preparation -> discoverProfiles 'Explicit publication'
+  discoverProfiles -> profileLibrary 'Import for review'
+}
+
+views 'Target / Slicing' {
+  view print-profiles {
+    title 'Profile defaults before engine installation'
+    description 'The proposed catalog supplies reviewed defaults for both shells. Hardware and filament supply identities, not print settings. An adapter still validates the exact native profiles before execution.'
+    include profiles, hardwareRelease, oci, profileReview, profileRelease, profileBundle, slicer
+    autoLayout TopBottom
+  }
+}
+
+views 'Target / Sharing' {
+  view design-preparations {
+    title 'Contribute a preparation for one design release'
+    description 'Optional Discover sharing is separate from the curated profile catalog. The contributor and designer keep separate credits. Downloading a copy never applies a profile, starts a print or shares later edits.'
+    include slicer, profileLibrary, designRelease, preparation, discoverProfiles
+    autoLayout TopBottom
+  }
+}

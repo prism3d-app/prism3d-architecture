@@ -193,10 +193,11 @@ Filament catalog: renaming one needs the review a schema change does.
 
 ### Presets stay with the engines
 
-Engine presets remain native to their distribution and version, in the
-[Slicer](https://github.com/prism3d-app/prism3d-slicer) build pipeline.
-Native inheritance resolves machine, nozzle, surface, process and
-filament. The catalog supplies only the aliases that locate them. Whether
+Presets remain native to their distribution and version. The
+[Slicer](https://github.com/prism3d-app/prism3d-slicer) adapter resolves
+and validates native inheritance for execution. [ARCH-0007](0007-print-profiles.md)
+proposes publishing profile data independently for offline editing.
+The hardware catalog supplies only the aliases that locate presets. Whether
 a build supports a setup is [qualification](../diagrams/qualification.md),
 a separate state. Never substitute a preset, and never treat one as a
 hardware observation. Bed temperature per plate is a preset value.
