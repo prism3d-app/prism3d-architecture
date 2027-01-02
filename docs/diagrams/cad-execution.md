@@ -1,8 +1,8 @@
 <!-- Generated from architecture/. Do not edit this page directly. -->
 
-# Target: Run an approved geometry extension
+# Target: Run an approved CAD extension
 
-Proposed browser path. An exact provider and operation select one reviewed profile, not a grant for compatible alternatives. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.
+Proposed browser path for operations such as mesh composition and sketch solving. An exact provider and operation select one reviewed profile, not a grant for compatible alternatives. One active CAD job per cooperating origin and storage partition. The host reserves resources before source reads and holds the charge through validation and disposal or handoff. Cancellation or withdrawal discards the reply without substituting an engine.
 
 ```mermaid
 sequenceDiagram

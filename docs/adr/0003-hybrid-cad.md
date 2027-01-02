@@ -114,6 +114,10 @@ reviewed provider-operation pairs to that boundary for test evidence.
 It keeps placed design-mm operands, an explicit provider choice and
 the same one-job admission policy.
 
+The [PlaneGCS sketch profile proposal](../cad-sketch-profile.md) applies
+the same policy to one bounded constraints source. It keeps conflict
+diagnostics separate from solved geometry and does not authorize an app binding.
+
 The [organizer expansion proposal](../cad-organizer-expansion.md) reuses
 that admission policy for a separate, non-geometry job. Discovery stays
 inert, and a validated recipe needs its own downstream admission before
