@@ -2,7 +2,7 @@
 
 # Target: Profile defaults before engine installation
 
-Hardware sets the printer inventory. Printer maker defaults and model-independent filament maker recommendations retain their sources. Community alternatives never replace defaults. Slicer owns selection and can show every applicable license offline. No profile qualifies an engine.
+Hardware sets the printer inventory. Maker defaults retain their sources and flow options. Slicer asks when diameter alone is ambiguous and preserves the selected flow and licenses offline. Community alternatives never replace defaults. No profile qualifies an engine.
 
 ```mermaid
 flowchart TB
@@ -27,10 +27,10 @@ flowchart TB
   n_contributors -->|"TOML, sources and terms"| n_specificReview
   n_profileReview -->|"Values, origins and terms"| n_makerSettings
   n_specificReview -->|"Optional specific profiles"| n_profileCompiler
-  n_makerSettings -->|"Manufacturer defaults"| n_profileCompiler
+  n_makerSettings -->|"Defaults by diameter and flow"| n_profileCompiler
   n_profileCompiler -->|"Profiles, credits and licenses"| n_profileRelease
   n_profileRelease -->|"Reviewed digest"| n_profileBundle
-  n_profileBundle -->|"Offline settings and terms"| n_slicer
+  n_profileBundle -->|"Flow choices, settings and terms"| n_slicer
 ```
 
 [All views](../../README.md)
