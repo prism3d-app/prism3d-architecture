@@ -15,7 +15,7 @@ Workshop product runs more than one process.
 | [Prism3D](https://github.com/prism3d-app/prism3d) | Browser apps, release host, backend modules, packaging and the public documentation site | Composes the installed features, enforces local permissions and owns the user experience. |
 | [Filament catalog](https://github.com/prism3d-app/prism3d-filament-catalog) | Reviewed materials, colors, properties, provenance, publishing and errata | Publishes a versioned data artifact, not a workshop service or stock database. |
 | [Hardware catalog](https://github.com/prism3d-app/prism3d-hardware-catalog) | Sourced printer and part facts, model IDs and published fit information | Publishes versioned reference data, not engine presets, equipment assignments or readings. |
-| [Print profile catalog](https://github.com/prism3d-app/prism3d-print-profile-catalog) | Proposed source of versioned machine, filament and process profiles | Supplies defaults for offline editing, not engine binaries, qualification or community submissions. |
+| [Print profile catalog](https://github.com/prism3d-app/prism3d-print-profile-catalog) | Proposed source of manufacturer defaults and user-contributed specific profiles | Cross-references hardware and filament identities. Does not own Slicer selection, engine binaries or qualification. |
 | [Slicer](https://github.com/prism3d-app/prism3d-slicer) | Headless platform: [public slicing SDK and Slic3r adapter SDK](diagrams/adapters.md), extension builds and qualification | The application consumes the public SDK, not the adapter SDK. The caller keeps its editable document and controls persistence. |
 | [Extensions](https://github.com/prism3d-app/prism3d-extensions) | Signed package verification, pinning, offline cache and limited worker execution | Host policy grants access. The existing `serial-v1` worker cannot run the target slicing workload. |
 | [Architecture](../README.md) | Cross-repository models, decisions and initiatives | Documents and checks the model. It is not a runtime or build dependency of the products. |
@@ -75,9 +75,11 @@ engine support nor the authority to print.
 
 [ARCH-0007](adr/0007-print-profiles.md) proposes a separate print profile
 catalog. In the [target workflow](diagrams/print-profiles.md), both shells
-bundle reviewed defaults for offline editing. Library keeps personal and
-workshop revisions. A Discover contribution can reference an exact design
-release without becoming a catalog default or requiring a new engine build.
+bundle generic manufacturer defaults for offline editing. The catalog
+checks user-contributed specific profiles against the hardware and filament
+catalogs. Slicer owns setup selection and lets the person choose a specific
+profile. Library keeps personal and workshop revisions. Sharing a design
+preparation through Discover is separate from contributing a reusable profile.
 
 ### Where the slicing experiment runs
 

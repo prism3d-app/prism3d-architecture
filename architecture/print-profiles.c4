@@ -1,18 +1,23 @@
 model {
-  profileReview = review 'Print profile review'
+  profileReview = review 'Generic default review'
+  specificReview = review 'Specific profile review'
   profileRelease = artifact 'Versioned print profiles'
-  profileBundle = artifact 'Bundled defaults'
+  profileBundle = artifact 'Bundled profiles'
   profileLibrary = store 'Library profile revisions'
   preparation = artifact 'Design preparation'
   designRelease = artifact 'Exact design release'
   discoverProfiles = module 'Discover contributions'
 
-  profiles -> profileReview 'Native presets and terms'
-  hardwareRelease -> profileReview 'Hardware IDs'
+  profiles -> profileReview 'Manufacturer presets and terms'
+  hardwareRelease -> profileReview 'Printer IDs'
   oci -> profileReview 'Material type IDs'
-  profileReview -> profileRelease 'Cleared data and credits'
+  contributors -> specificReview 'Setup, settings and credit'
+  hardwareRelease -> specificReview 'Exact hardware and fit'
+  oci -> specificReview 'Filament product IDs'
+  profileReview -> profileRelease 'Generic defaults'
+  specificReview -> profileRelease 'Optional specific profiles'
   profileRelease -> profileBundle 'Reviewed digest'
-  profileBundle -> slicer 'Offline defaults'
+  profileBundle -> slicer 'Offline profile data'
   slicer -> profileLibrary 'Save a private copy'
   profileLibrary -> preparation 'Pinned profiles and edits'
   designRelease -> preparation 'Revision and part IDs'
@@ -23,8 +28,8 @@ model {
 views 'Target / Slicing' {
   view print-profiles {
     title 'Profile defaults before engine installation'
-    description 'The proposed catalog supplies reviewed defaults for both shells. Hardware and filament supply identities, not print settings. An adapter still validates the exact native profiles before execution.'
-    include profiles, hardwareRelease, oci, profileReview, profileRelease, profileBundle, slicer
+    description 'Manufacturers supply generic defaults. The catalog checks user contributions against both catalogs. Slicer owns setup selection and starts with the generic default unless the person chooses a specific profile. Neither kind qualifies an engine.'
+    include profiles, hardwareRelease, oci, contributors, profileReview, specificReview, profileRelease, profileBundle, slicer
     autoLayout TopBottom
   }
 }
