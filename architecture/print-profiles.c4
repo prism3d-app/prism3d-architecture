@@ -19,11 +19,11 @@ model {
   hardwareRelease -> specificReview 'Exact hardware and fit'
   oci -> specificReview 'Filament product IDs'
   profileReview -> makerSettings 'Values, origins and terms'
-  makerSettings -> profileCompiler 'Manufacturer defaults'
+  makerSettings -> profileCompiler 'Defaults by diameter and flow'
   specificReview -> profileCompiler 'Optional specific profiles'
   profileCompiler -> profileRelease 'Profiles, credits and licenses'
   profileRelease -> profileBundle 'Reviewed digest'
-  profileBundle -> slicer 'Offline settings and terms'
+  profileBundle -> slicer 'Flow choices, settings and terms'
   slicer -> profileLibrary 'Save a private copy'
   profileLibrary -> preparation 'Pinned profiles and edits'
   designRelease -> preparation 'Revision and part IDs'
@@ -34,7 +34,7 @@ model {
 views 'Target / Slicing' {
   view print-profiles {
     title 'Profile defaults before engine installation'
-    description 'Hardware sets the printer inventory. Printer maker defaults and model-independent filament maker recommendations retain their sources. Community alternatives never replace defaults. Slicer owns selection and can show every applicable license offline. No profile qualifies an engine.'
+    description 'Hardware sets the printer inventory. Maker defaults retain their sources and flow options. Slicer asks when diameter alone is ambiguous and preserves the selected flow and licenses offline. Community alternatives never replace defaults. No profile qualifies an engine.'
     include profiles, filamentPresets, hardwareRelease, oci, contributors, profileReview, specificReview, makerSettings, profileCompiler, profileRelease, profileBundle, slicer
     autoLayout TopBottom
   }

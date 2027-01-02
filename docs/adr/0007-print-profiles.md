@@ -57,16 +57,16 @@ There are two complementary manufacturer sources:
 
 | Source | Printer | Nozzle | Filament |
 | --- | --- | --- | --- |
-| Printer maker | Exact hardware model | Nominal diameter | Generic material type |
-| Filament maker | Model-independent, within stated constraints | Nominal diameter | Exact filament product |
+| Printer maker | Exact hardware model | Nominal diameter and applicable flow class | Generic material type |
+| Filament maker | Model-independent, within stated constraints | Nominal diameter and stated flow constraints | Exact filament product |
 
 The first supplies the editing base. The second can refine it where
-the maker explicitly supports that diameter and material. A generic
+the maker explicitly supports that diameter, flow and material. A generic
 default does not require a catalog entry for a
 particular replacement nozzle, hotend or spool. Conversely, an available
 part or a common diameter cannot supply missing print settings. Record
-gaps rather than guessing. Measure coverage by distinct printer, diameter
-and material combinations, not the number of upstream copies.
+gaps rather than guessing. Count distinct printer, diameter and material
+combinations separately from the number of selectable flow options.
 
 For example, a Prusa MK4S 0.4 mm generic PLA reference and a matching
 ELEGOO PLA Sparkle recommendation could yield a product-specific setup.
@@ -87,14 +87,41 @@ nozzle or another maker's ASA is not the same setup. Hold an unresolved
 or contradictory reference for review; never broaden it into a generic
 default. Accepting a contribution never replaces a manufacturer's default.
 
+### Match nozzle flow explicitly
+
+Two nozzles with the same diameter can require different settings.
+For example, the [Prusa MK4S standard](https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/resources/profiles/PrusaResearch.ini#L41225)
+and [high-flow](https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/resources/profiles/PrusaResearch.ini#L41144)
+families have separate machine and process presets. Other makers can put
+both sets of values in one preset. Neither representation makes the
+two options interchangeable.
+
+The catalog publishes which flow classes a setup supports, with evidence
+from the maker's machine, process and applicable material definitions.
+For a single tool, match printer, nominal diameter, material and flow
+(`standard` or `high-flow`). Several choices may point to one indexed
+setup, or to different sets of three profiles. Preserve the selected flow
+in either case, even when values coincide. For an indexed setting, resolve
+the matching tool and flow throughout the three scopes, including relative
+bases and dependencies. Never take a vector's first entry or infer flow
+from a speed, diameter or product name.
+
+Hardware owns the flow of a particular part. A nominal flow choice in
+Slicer is not a claim that part is fitted. If the flow is unknown and the
+maker distinguishes variants, ask for the intended flow before applying
+settings. An absent declaration is not evidence of standard flow. An
+explicitly unsupported flow has no match. If another distinction such as
+Input Shaper still leaves multiple matches, keep them unresolved rather
+than choosing one. Multi-tool setups need the identity for each tool.
+
 ### Collect settings for known hardware
 
 Use the pinned Hardware release as the printer inventory. Check for new
 Hardware and Filament releases and changes in reviewed manufacturer
 GitHub repositories independently. A new printer triggers a search for
 compatible settings; a maker can also add settings for an existing printer.
-Verify exact revisions and digests. Propose a review showing which printer,
-diameter and material combinations changed, disappeared or remain blocked.
+Verify exact revisions and digests. Report added, changed, lost or blocked
+flow options even if the printer, diameter and material counts stay equal.
 Distinguish a missing source from an ambiguous model, incompatibility or
 a setting the reader cannot represent. A failed fetch is not a removal.
 
@@ -171,13 +198,17 @@ extend its clearance to new inputs.
 
 ### Select, edit and reopen
 
-The Slicer UI owns the printer, nozzle diameter, build plate and filament
+The Slicer UI owns the printer, nozzle diameter and flow, build plate and filament
 pickers. For new work it starts with the matching generic default and
 uses the plate's applicable surface settings. Do not substitute another
 surface's temperature. The person may explicitly choose a compatible
 specific profile instead. A diameter alone does not identify a high-flow
 part. Ask when ambiguous. The catalog supplies data, not picker behavior
-or an automatic switch. On reopen, restore the saved choice and edits.
+or an automatic switch. Save the selected flow with the exact profile
+revisions. Changing only flow requires a fresh match; never carry edited
+values across the change without review. On reopen, restore the saved
+choice and edits. If an older snapshot lacks the needed flow identity,
+keep its values and ask before rebinding. Do not guess from today's hardware.
 Never replace a missing saved pin with today's default.
 If no complete base exists, explain what is missing and keep geometry
 editable; do not offer blank fields or invent a generic machine.
@@ -264,6 +295,11 @@ cost storage and require explicit rights to retain and share their data.
    original credits and license texts. Remove the base's attribution or
    change a notice in an incoming release and verify that adoption fails
    without losing the prior profile or its terms.
+7. At one diameter and material, test both an indexed pair and two
+   independent process profiles. Select each flow and verify its own
+   values. Leave flow unknown, then request a missing flow: neither
+   selects a substitute. Save a high-flow edit, remove that option in
+   a later catalog and reopen offline without changing the saved base.
 
 ## Pros and Cons of the Options
 
