@@ -2,6 +2,8 @@ model {
   profileReview = review 'Generic default review'
   specificReview = review 'Specific profile review'
   filamentPresets = system 'Filament maker profiles'
+  makerSettings = store 'Reviewed maker settings'
+  profileCompiler = process 'Profile release compiler'
   profileRelease = artifact 'SQLite profiles on GHCR'
   profileBundle = artifact 'Bundled profiles'
   profileLibrary = store 'Library profile revisions'
@@ -13,13 +15,15 @@ model {
   filamentPresets -> profileReview 'Product recommendations'
   hardwareRelease -> profileReview 'Printer IDs'
   oci -> profileReview 'Material and product IDs'
-  contributors -> specificReview 'Setup, settings and credit'
+  contributors -> specificReview 'TOML, sources and terms'
   hardwareRelease -> specificReview 'Exact hardware and fit'
   oci -> specificReview 'Filament product IDs'
-  profileReview -> profileRelease 'Generic defaults'
-  specificReview -> profileRelease 'Optional specific profiles'
+  profileReview -> makerSettings 'Values, origins and terms'
+  makerSettings -> profileCompiler 'Manufacturer defaults'
+  specificReview -> profileCompiler 'Optional specific profiles'
+  profileCompiler -> profileRelease 'Profiles, credits and licenses'
   profileRelease -> profileBundle 'Reviewed digest'
-  profileBundle -> slicer 'Offline profile data'
+  profileBundle -> slicer 'Offline settings and terms'
   slicer -> profileLibrary 'Save a private copy'
   profileLibrary -> preparation 'Pinned profiles and edits'
   designRelease -> preparation 'Revision and part IDs'
@@ -30,8 +34,8 @@ model {
 views 'Target / Slicing' {
   view print-profiles {
     title 'Profile defaults before engine installation'
-    description 'Start with printer maker defaults for generic materials. A filament maker can also supply product settings independent of a printer model. Preserve both sources when combining them. Contributions remain separate. Slicer owns selection; no profile qualifies an engine.'
-    include profiles, filamentPresets, hardwareRelease, oci, contributors, profileReview, specificReview, profileRelease, profileBundle, slicer
+    description 'Hardware sets the printer inventory. Printer maker defaults and model-independent filament maker recommendations retain their sources. Community alternatives never replace defaults. Slicer owns selection and can show every applicable license offline. No profile qualifies an engine.'
+    include profiles, filamentPresets, hardwareRelease, oci, contributors, profileReview, specificReview, makerSettings, profileCompiler, profileRelease, profileBundle, slicer
     autoLayout TopBottom
   }
 }
