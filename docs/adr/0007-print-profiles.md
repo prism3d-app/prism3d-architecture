@@ -35,13 +35,43 @@ This changes where the editor gets defaults, not who interprets native
 settings. No online service, public identity or engine binary is needed
 to use bundled data.
 
-### Collect and publish reference profiles
+### Keep generic defaults separate from specific profiles
 
 The [print profile catalog](https://github.com/prism3d-app/prism3d-print-profile-catalog)
-owns the proposed interchange schema,
-source inventory, importers and reviewed reference releases. Pin upstream
-manufacturer and slicer repositories by commit and content digest. Record
-who supplied each preset, its path, license, credits and redistribution
+owns the proposed interchange schema, source inventory, importers and
+reviewed releases. It distinguishes two kinds of reusable profile.
+Neither assigns equipment or selects a profile on a person's behalf.
+
+**Generic defaults** are editing references from published manufacturer
+presets. Aim to cover every printer in the [hardware catalog](0004-hardware-catalog.md),
+each nozzle diameter and each [filament material type](../catalog.md)
+for which a manufacturer supplies compatible settings. Check compatible
+filaments, not just the one the machine preset selects on first use.
+A branded PLA preset is not automatically the default for all PLA.
+A slicer repository can carry a manufacturer's preset; being bundled
+there does not establish its authorship.
+
+The manufacturer must identify the printer, diameter and compatible
+material. A generic default does not require a catalog entry for a
+particular replacement nozzle, hotend or spool. Conversely, an available
+part or a common diameter cannot supply missing print settings. Record
+gaps rather than guessing. Measure coverage by distinct printer, diameter
+and material combinations, not the number of upstream copies.
+
+**Specific profiles** are contributed by users for particular setups.
+The profile catalog checks the claimed parts, variants and fit against a
+pinned hardware release and the named filament product against a pinned
+filament release. Preserve the contributor, terms, settings and exact
+references. For example, an MK4S with a 0.6 mm high-flow nozzle and Prusa
+ASA needs more than a match on MK4S, 0.6 mm and ASA. A standard-flow
+nozzle or another maker's ASA is not the same setup. Hold an unresolved
+or contradictory reference for review; never broaden it into a generic
+default. Accepting a contribution never replaces a manufacturer's default.
+
+### Collect and publish reference profiles
+
+Pin upstream repositories by commit and content digest. Record who
+supplied each preset, its path, license, credits and redistribution
 conditions. Public access is not permission to repackage. Exclude inputs
 without clearance, including inherited content. Do not assume the licenses
 of the hardware or filament catalogs cover presets.
@@ -70,10 +100,14 @@ producer and consumer review before distribution.
 
 ### Select, edit and reopen
 
-Prism3D selects a compatible base set for the chosen hardware and
-material. Prefer an explicit saved choice, then a compatible personal
-preference for new work, then a reviewed default for that setup. Ask
-when ambiguous. Never replace a missing saved pin with today's default.
+The Slicer UI owns the printer, nozzle diameter, build plate and filament
+pickers. For new work it starts with the matching generic default and
+uses the plate's applicable surface settings. Do not substitute another
+surface's temperature. The person may explicitly choose a compatible
+specific profile instead. A diameter alone does not identify a high-flow
+part. Ask when ambiguous. The catalog supplies data, not picker behavior
+or an automatic switch. On reopen, restore the saved choice and edits.
+Never replace a missing saved pin with today's default.
 If no complete base exists, explain what is missing and keep geometry
 editable; do not offer blank fields or invent a generic machine.
 
@@ -105,8 +139,9 @@ Under the [Discover proposal](https://github.com/prism3d-app/prism3d/issues/1426
 review the exact snapshot, permissions, credits and private metadata
 before each publication. Download into Library for inspection; import
 does not apply settings. A withdrawn listing cannot recall saved copies.
-Community publication does not add a preset to the curated catalog or
-make it a default. Hosting and moderation remain separate decisions.
+Publishing a design preparation in Discover does not submit a reusable
+specific profile to the catalog or make it a default. Hosting and
+moderation remain separate decisions.
 
 ### Validate only for the requested execution
 
@@ -121,12 +156,13 @@ engine. A future Rust adapter needs its own evidence.
 
 ### First adoption
 
-Start with one licensed machine, filament and process combination. The
+Start with one licensed generic machine, filament and process combination. The
 catalog publishes the resolved values and a reproducible source record.
 The app verifies that snapshot against the expected values and checks
 that a damaged update leaves the prior release usable. Review the editor
 with and without a matching profile before enabling it in either shell.
-Neither Discover publishing nor another engine is a prerequisite.
+Neither contributed profiles, Discover publishing nor another engine
+is a prerequisite for generic editing.
 
 ### Consequences
 
@@ -147,6 +183,11 @@ cost storage and require explicit rights to retain and share their data.
 4. Separately test a contribution against two design releases. Preserve
    both credits, reject the wrong geometry and verify that download
    neither publishes private edits nor applies the profile.
+5. With a published generic reference but no matching aftermarket part
+   record, show the generic settings without claiming a part is fitted.
+   Adding a specific profile must leave those defaults unchanged.
+   Require exact hardware and filament matches and explicit selection;
+   reject a different flow variant or product without changing the project.
 
 ## Pros and Cons of the Options
 
