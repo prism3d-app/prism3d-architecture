@@ -18,6 +18,8 @@ authorship?
 - A preset recommends how to print. It does not describe the machine's
   physical limits, certify a build or authorize execution.
 - The same project must reopen after a catalog update or rollback.
+- Someone inspecting a profile offline can tell who supplied the settings
+  and which terms apply, even after a contributor tunes a maker's defaults.
 - A contributor can credit the designer, retain their own credit and
   share only the preparation they have permission to publish.
 
@@ -85,13 +87,31 @@ nozzle or another maker's ASA is not the same setup. Hold an unresolved
 or contradictory reference for review; never broaden it into a generic
 default. Accepting a contribution never replaces a manufacturer's default.
 
-### Collect and publish reference profiles
+### Collect settings for known hardware
+
+Use the pinned Hardware release as the printer inventory. Check for new
+Hardware and Filament releases and changes in reviewed manufacturer
+GitHub repositories independently. A new printer triggers a search for
+compatible settings; a maker can also add settings for an existing printer.
+Verify exact revisions and digests. Propose a review showing which printer,
+diameter and material combinations changed, disappeared or remain blocked.
+Distinguish a missing source from an ambiguous model, incompatibility or
+a setting the reader cannot represent. A failed fetch is not a removal.
+
+The producer maintains reviewed manufacturer values and their sources
+in a versioned dataset (proposed: DoltLite in Git). Keep community
+submissions as reviewable TOML files. Compile both into one plain SQLite
+release, keeping defaults and alternatives distinct. Neither the working
+database nor its history is a consumer dependency. Before changing storage,
+compare the reconstructed settings and origins with the existing release.
 
 Pin upstream repositories by commit and content digest. Record who
 supplied each preset, its path, license, credits and redistribution
-conditions. Public access is not permission to repackage. Exclude inputs
-without clearance, including inherited content. Do not assume the licenses
-of the hardware or filament catalogs cover presets.
+conditions. Public access and normalization into individual values do not
+establish permission to redistribute. Check rights **before committing
+data to a public repository** and again for the exact release, including
+inherited content. Collection never grants clearance. Hardware and
+Filament licenses cover their own references, not maker presets.
 
 Keep machine, filament and process presets distinct. Reference stable
 [hardware](0004-hardware-catalog.md) and [material](../catalog.md) IDs
@@ -108,14 +128,46 @@ for editing. A percentage needs its basis; automatic is not a guessed
 number. Never evaluate upstream scripts, templates or commands in the
 editor. Exclude executable payloads from the editable representation.
 
+### Show the terms of the selected profile offline
+
+Make license information part of the published schema, not just a
+package notice. Each immutable profile revision must reference one or
+more attribution records. Each record identifies the source revision,
+credit, applicable license (SPDX expression where available), and the
+bundled license text and required notices, including modification and
+source directions where applicable. Bind those records and files to the
+verified release. A setting's origin must resolve to the applicable record
+or records, including for inherited values.
+
+For example, a contributor changes the wall count on a maker's base.
+Record the exact base revision and only the contributor's edits in the
+submission. Propose [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+for original community contributions, not the base or the combined
+catalog. Require contributors to identify their sources and confirm
+their right to contribute. Similarity checks can flag duplicates or
+prompt review, but no percentage proves originality or permission.
+
+Prism3D can show the maker's terms for the base and the contributor's
+terms for the change, with both credits, without network access. Resolve
+the records across machine, filament and process profiles; do not infer
+one license from the catalog code, the package or the last editor.
+Keep the applicable records and notices with saved offline snapshots.
+
+### Publish and adopt separately
+
 Publish a versioned SQLite database as `catalog.sqlite.gz` with
 `manifest.json`, source notices and licenses in a GHCR OCI artifact.
 Bind the manifest to the database bytes, schema, sources and reference
 catalog revisions. Both shells adopt an explicitly reviewed digest, verify it at
 build time and bundle the data needed offline. A failed adoption keeps
-the prior pin. Do not fetch a newer catalog on open. Artifact encoding,
-first cleared sources and coverage of the initial release need joint
-producer and consumer review before distribution.
+the prior pin. Do not fetch a newer catalog on open.
+
+The [first release](https://github.com/prism3d-app/prism3d-print-profile-catalog/tree/catalog-2027.1.0)
+has one manufacturer source in the manifest. Coordinate a versioned
+schema change and an offline reader test with Prism3D before publishing
+per-profile terms. Reject missing attribution, unresolved licenses or
+altered notice files. Do not silently reinterpret the first release or
+extend its clearance to new inputs.
 
 ### Select, edit and reopen
 
@@ -208,6 +260,10 @@ cost storage and require explicit rights to retain and share their data.
    Adding a specific profile must leave those defaults unchanged.
    Require exact hardware and filament matches and explicit selection;
    reject a different flow variant or product without changing the project.
+6. Reopen a tuned profile offline after a catalog update. Show both
+   original credits and license texts. Remove the base's attribution or
+   change a notice in an incoming release and verify that adoption fails
+   without losing the prior profile or its terms.
 
 ## Pros and Cons of the Options
 

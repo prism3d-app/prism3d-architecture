@@ -2,7 +2,7 @@
 
 # Target: Profile defaults before engine installation
 
-Start with printer maker defaults for generic materials. A filament maker can also supply product settings independent of a printer model. Preserve both sources when combining them. Contributions remain separate. Slicer owns selection; no profile qualifies an engine.
+Hardware sets the printer inventory. Printer maker defaults and model-independent filament maker recommendations retain their sources. Community alternatives never replace defaults. Slicer owns selection and can show every applicable license offline. No profile qualifies an engine.
 
 ```mermaid
 flowchart TB
@@ -13,6 +13,8 @@ flowchart TB
   n_contributors["Contributors"]
   n_profileReview["Generic default review"]
   n_specificReview["Specific profile review"]
+  n_makerSettings["Reviewed maker settings"]
+  n_profileCompiler["Profile release compiler"]
   n_profileRelease["SQLite profiles on GHCR"]
   n_profileBundle["Bundled profiles"]
   n_slicer["Slicer editor"]
@@ -22,11 +24,13 @@ flowchart TB
   n_oci -->|"Material and product IDs"| n_profileReview
   n_hardwareRelease -->|"Exact hardware and fit"| n_specificReview
   n_oci -->|"Filament product IDs"| n_specificReview
-  n_contributors -->|"Setup, settings and credit"| n_specificReview
-  n_profileReview -->|"Generic defaults"| n_profileRelease
-  n_specificReview -->|"Optional specific profiles"| n_profileRelease
+  n_contributors -->|"TOML, sources and terms"| n_specificReview
+  n_profileReview -->|"Values, origins and terms"| n_makerSettings
+  n_specificReview -->|"Optional specific profiles"| n_profileCompiler
+  n_makerSettings -->|"Manufacturer defaults"| n_profileCompiler
+  n_profileCompiler -->|"Profiles, credits and licenses"| n_profileRelease
   n_profileRelease -->|"Reviewed digest"| n_profileBundle
-  n_profileBundle -->|"Offline profile data"| n_slicer
+  n_profileBundle -->|"Offline settings and terms"| n_slicer
 ```
 
 [All views](../../README.md)
