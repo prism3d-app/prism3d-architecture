@@ -178,6 +178,10 @@ another owner's database connection.
   Filament applies them and advances its cursor in a local transaction.
   Wakes can be missed; catch up from the owning feed. A color suggestion
   is neither a placement nor a stock reservation.
+- [Filament returns print abrasiveness evidence](https://github.com/prism3d-app/prism3d/blob/023bb80ca90f53f370e2c9e65f058ae847f18974/docs/development/module-contracts.md#filament-print-abrasiveness-v1)
+  to Machines for one recorded job, through a read-only grant inside the
+  process ([merged in #2112](https://github.com/prism3d-app/prism3d/pull/2112)).
+  It gives no access to stock or tags. Nothing counts wear from it yet.
 - [Device bindings](https://github.com/prism3d-app/prism3d/blob/main/docs/development/devices-v1.md)
   distinguish printer power from climate readings at a place. Home Assistant
   is one optional provider. Reading a sensor does not permit switching power.
@@ -210,9 +214,10 @@ and a final authority check in Machines. The
 [dispatch contract](https://github.com/prism3d-app/prism3d/blob/main/docs/development/protected-dispatch-v1.md)
 does not turn the current read-only queue into a start command.
 
-The [target wear sequence](diagrams/wear.md) lets Machines read the material
-evidence Filament kept for one recorded job. Today those facts flow only from
-Machines to Filament ([ARCH-0006](adr/0006-filament-abrasiveness.md)).
+The [target wear sequence](diagrams/wear.md) ends with Machines accounting for
+nozzle wear. Today only the evidence read is in place
+([ARCH-0006](adr/0006-filament-abrasiveness.md)). Wear hours and matching
+usage to fitted parts are not.
 
 Hardware and editor paths reviewed against
 [Prism3D `eef879fcf`](https://github.com/prism3d-app/prism3d/tree/eef879fcfc8a90c2ea15663836d2101a6c10b94a).
