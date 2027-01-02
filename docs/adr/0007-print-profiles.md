@@ -37,7 +37,8 @@ to use bundled data.
 
 ### Collect and publish reference profiles
 
-The proposed `prism3d-print-profile-catalog` owns the interchange schema,
+The [print profile catalog](https://github.com/prism3d-app/prism3d-print-profile-catalog)
+owns the proposed interchange schema,
 source inventory, importers and reviewed reference releases. Pin upstream
 manufacturer and slicer repositories by commit and content digest. Record
 who supplied each preset, its path, license, credits and redistribution
@@ -90,8 +91,8 @@ Library owns personal and workshop copies and their access rules.
 They use the same profile representation as the catalog, not its
 publication authority. A reusable process can serve many models. A
 [design preparation](../diagrams/design-preparations.md) binds an exact
-design release and geometry identities to
-profile revisions, plate layouts, material assignments and scoped edits.
+design release and geometry identities to profile revisions, plate layouts,
+material assignments and scoped edits.
 It is neither a copy of the design nor an executable slice result.
 
 For example, a contributor can publish a reinforced PETG preparation
@@ -117,6 +118,15 @@ before applying a change. Refuse incompatible execution; do not bypass
 machine limits, silently drop overrides, switch engines or upload.
 Neither a successful import nor a community print report qualifies an
 engine. A future Rust adapter needs its own evidence.
+
+### First adoption
+
+Start with one licensed machine, filament and process combination. The
+catalog publishes the resolved values and a reproducible source record.
+The app verifies that snapshot against the expected values and checks
+that a damaged update leaves the prior release usable. Review the editor
+with and without a matching profile before enabling it in either shell.
+Neither Discover publishing nor another engine is a prerequisite.
 
 ### Consequences
 
