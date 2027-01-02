@@ -52,6 +52,7 @@ model {
   printersUI -> machines 'Authorized operations'
   machines -> printer 'One session per printer'
   machines -> filament 'Material and usage facts'
+  filament -> machines 'Kept evidence for one job'
   filamentUI -> filament 'Inventory operations'
   host -> machines 'Grants'
   host -> filament 'Grants'
@@ -84,7 +85,7 @@ views 'Today / Workshop' {
 
   view owners {
     title 'Workshop data owners'
-    description 'Each installed owner has its own SQLite file or PostgreSQL database. Access checks and material facts cross contracts, never shared tables. Production exposes a read-only queue in the workflow profile, not dispatch.'
+    description 'Each installed owner has its own SQLite file or PostgreSQL database. Access checks and material facts cross contracts, never shared tables. Machines can read the material evidence Filament kept for one recorded job, but nothing uses it for wear yet. Production exposes a read-only queue in the workflow profile, not dispatch.'
     include host, machines, filament, queue, accessDB, machineDB, inventory, productionDB
     autoLayout TopBottom
   }
@@ -115,7 +116,7 @@ views 'Today / Workshop' {
     title 'Modules and optional integrations'
     description 'Workshop hosts Machines, Filament, Host and the optional read-only Production queue. The separate Projects process can use search providers for Discover. Model-provider configuration belongs to Host. Neither search nor AI is required to run a workshop.'
     include server, host, machines, filament, queue, ai, projectServer, projects, search
-    exclude host -> machines, host -> filament, queue -> host, machines -> filament, server -> projectServer, projectServer -> server
+    exclude host -> machines, host -> filament, queue -> host, machines -> filament, filament -> machines, server -> projectServer, projectServer -> server
     autoLayout LeftRight
   }
 
@@ -128,7 +129,7 @@ views 'Today / Workshop' {
 
   view equipment {
     title 'Printer sessions and inventory facts'
-    description 'Only Machines owns printer sessions. A connected target check is not a print command. Material and usage records flow to Filament, which owns stock. Home Assistant power and place bindings have distinct permissions. Printer details use a separate build-time OFDB extract.'
+    description 'Only Machines owns printer sessions. A connected target check is not a print command. Material and usage records flow to Filament, which owns stock. Filament can return the evidence it kept for one recorded job, not stock or tag data. Home Assistant power and place bindings have distinct permissions. Printer details use a separate build-time OFDB extract.'
     include printersUI, jobs, machines, printer, assistant, filament, ofdb, printerData
     autoLayout TopBottom
   }

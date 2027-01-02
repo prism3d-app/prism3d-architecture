@@ -189,9 +189,10 @@ abrasive because of a word in its name.
 
 Publishing keeps the relationships in
 [Publication and image build](../diagrams/publication.md). The read from
-Machines is a target, shown in
-[Filament evidence for nozzle wear](../diagrams/wear.md). The
-[current owners](../diagrams/owners.md) view does not show it until it ships.
+Machines shipped in [Prism3D #2112](https://github.com/prism3d-app/prism3d/pull/2112)
+and is in the [current owners](../diagrams/owners.md) view. Wear accounting is
+still a target, shown in
+[Filament evidence for nozzle wear](../diagrams/wear.md).
 
 ## Amendments
 
