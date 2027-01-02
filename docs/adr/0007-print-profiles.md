@@ -51,14 +51,31 @@ A branded PLA preset is not automatically the default for all PLA.
 A slicer repository can carry a manufacturer's preset; being bundled
 there does not establish its authorship.
 
-The manufacturer must identify the printer, diameter and compatible
-material. A generic default does not require a catalog entry for a
+There are two complementary manufacturer sources:
+
+| Source | Printer | Nozzle | Filament |
+| --- | --- | --- | --- |
+| Printer maker | Exact hardware model | Nominal diameter | Generic material type |
+| Filament maker | Model-independent, within stated constraints | Nominal diameter | Exact filament product |
+
+The first supplies the editing base. The second can refine it where
+the maker explicitly supports that diameter and material. A generic
+default does not require a catalog entry for a
 particular replacement nozzle, hotend or spool. Conversely, an available
 part or a common diameter cannot supply missing print settings. Record
 gaps rather than guessing. Measure coverage by distinct printer, diameter
 and material combinations, not the number of upstream copies.
 
-**Specific profiles** are contributed by users for particular setups.
+For example, a Prusa MK4S 0.4 mm generic PLA reference and a matching
+ELEGOO PLA Sparkle recommendation could yield a product-specific setup.
+This example is not evidence that either preset exists. Preserve both
+revisions and the source of each value. Combine only reviewed filament
+settings with matching meaning, units, mode, surface and scope. Never
+override hardware limits or silently choose a side of a conflict.
+Unresolved combinations stay separate; the generic base remains usable.
+Do not claim the result was tested by either manufacturer.
+
+**User-contributed specific profiles** target particular setups.
 The profile catalog checks the claimed parts, variants and fit against a
 pinned hardware release and the named filament product against a pinned
 filament release. Preserve the contributor, terms, settings and exact
@@ -91,8 +108,10 @@ for editing. A percentage needs its basis; automatic is not a guessed
 number. Never evaluate upstream scripts, templates or commands in the
 editor. Exclude executable payloads from the editable representation.
 
-Publish a schema-versioned snapshot with source notices and integrity
-metadata. Both shells adopt an explicitly reviewed digest, verify it at
+Publish a versioned SQLite database as `catalog.sqlite.gz` with
+`manifest.json`, source notices and licenses in a GHCR OCI artifact.
+Bind the manifest to the database bytes, schema, sources and reference
+catalog revisions. Both shells adopt an explicitly reviewed digest, verify it at
 build time and bundle the data needed offline. A failed adoption keeps
 the prior pin. Do not fetch a newer catalog on open. Artifact encoding,
 first cleared sources and coverage of the initial release need joint
@@ -156,13 +175,14 @@ engine. A future Rust adapter needs its own evidence.
 
 ### First adoption
 
-Start with one licensed generic machine, filament and process combination. The
-catalog publishes the resolved values and a reproducible source record.
+Start with printer-maker defaults for models in the pinned hardware
+catalog. Require at least one licensed generic machine, filament and
+process combination. Publish the resolved values and a reproducible source record.
 The app verifies that snapshot against the expected values and checks
 that a damaged update leaves the prior release usable. Review the editor
 with and without a matching profile before enabling it in either shell.
-Neither contributed profiles, Discover publishing nor another engine
-is a prerequisite for generic editing.
+Neither filament-maker composition, contributed profiles, Discover
+publishing nor another engine is a prerequisite for generic editing.
 
 ### Consequences
 

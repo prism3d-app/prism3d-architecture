@@ -1,16 +1,18 @@
 model {
   profileReview = review 'Generic default review'
   specificReview = review 'Specific profile review'
-  profileRelease = artifact 'Versioned print profiles'
+  filamentPresets = system 'Filament maker profiles'
+  profileRelease = artifact 'SQLite profiles on GHCR'
   profileBundle = artifact 'Bundled profiles'
   profileLibrary = store 'Library profile revisions'
   preparation = artifact 'Design preparation'
   designRelease = artifact 'Exact design release'
   discoverProfiles = module 'Discover contributions'
 
-  profiles -> profileReview 'Manufacturer presets and terms'
+  profiles -> profileReview 'Printer maker defaults'
+  filamentPresets -> profileReview 'Product recommendations'
   hardwareRelease -> profileReview 'Printer IDs'
-  oci -> profileReview 'Material type IDs'
+  oci -> profileReview 'Material and product IDs'
   contributors -> specificReview 'Setup, settings and credit'
   hardwareRelease -> specificReview 'Exact hardware and fit'
   oci -> specificReview 'Filament product IDs'
@@ -28,8 +30,8 @@ model {
 views 'Target / Slicing' {
   view print-profiles {
     title 'Profile defaults before engine installation'
-    description 'Manufacturers supply generic defaults. The catalog checks user contributions against both catalogs. Slicer owns setup selection and starts with the generic default unless the person chooses a specific profile. Neither kind qualifies an engine.'
-    include profiles, hardwareRelease, oci, contributors, profileReview, specificReview, profileRelease, profileBundle, slicer
+    description 'Start with printer maker defaults for generic materials. A filament maker can also supply product settings independent of a printer model. Preserve both sources when combining them. Contributions remain separate. Slicer owns selection; no profile qualifies an engine.'
+    include profiles, filamentPresets, hardwareRelease, oci, contributors, profileReview, specificReview, profileRelease, profileBundle, slicer
     autoLayout TopBottom
   }
 }
