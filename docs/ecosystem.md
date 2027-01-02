@@ -66,9 +66,17 @@ verified on app `main`; it is not a claim about an installed alpha.
 [Collection and review](diagrams/hardware-collection.md) shows the wider
 target workflow. Machines, not the catalog, owns equipment identity and
 readings. [Comparing a selected setup with those readings](diagrams/hardware-comparison.md)
-remains Target. The Slicer platform owns native presets and
+remains Target. The Slicer platform owns native preset validation and
 [qualification](diagrams/qualification.md); a catalog entry proves neither
 engine support nor the authority to print.
+
+### Where print defaults come from
+
+[ARCH-0007](adr/0007-print-profiles.md) proposes a separate print profile
+catalog. In the [target workflow](diagrams/print-profiles.md), both shells
+bundle reviewed defaults for offline editing. Library keeps personal and
+workshop revisions. A Discover contribution can reference an exact design
+release without becoming a catalog default or requiring a new engine build.
 
 ### Where the slicing experiment runs
 

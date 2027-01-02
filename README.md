@@ -92,8 +92,13 @@ flowchart TB
 - [Hardware sources and review](docs/diagrams/hardware-collection.md)
 - [Compare chosen hardware with equipment readings](docs/diagrams/hardware-comparison.md)
 
+### Sharing
+
+- [Contribute a preparation for one design release](docs/diagrams/design-preparations.md)
+
 ### Slicing
 
+- [Profile defaults before engine installation](docs/diagrams/print-profiles.md)
 - [Local slicing in Prism3D](docs/diagrams/target.md)
 - [Load one engine on first use](docs/diagrams/activation.md)
 
